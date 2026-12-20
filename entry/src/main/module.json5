@@ -2,83 +2,26 @@
   "module": {
     "name": "entry",
     "type": "entry",
-    "description": "$string:module_desc",
     "mainElement": "EntryAbility",
     "deviceTypes": [
       "phone",
       "tablet",
       "2in1"
     ],
-    "routerMap": "$profile:route_map",
     "deliveryWithInstall": true,
     "installationFree": false,
     "pages": "$profile:main_pages",
-    "requestPermissions": [
-      {
-        "name": "ohos.permission.INTERNET"
-      },
-      {
-        "name": "ohos.permission.KEEP_BACKGROUND_RUNNING",
-        "reason": "$string:reason_keep_background_running",
-        "usedScene": {
-          "abilities": [
-            "EntryAbility"
-          ],
-          "when": "always"
-        }
-      },
-      {
-        "name": "ohos.permission.VIBRATE"
-      },
-      {
-        "name": "ohos.permission.COMMONEVENT_STICKY"
-      },
-      {
-        "name": "ohos.permission.ACCELEROMETER"
-      },
-         {
-        "name" : "ohos.permission.DETECT_GESTURE"
-      },
-//      {
-//        "name": "ohos.permission.SYSTEM_FLOAT_WINDOW",
-//        "reason": "$string:reason_float_lyrics_window",
-//        "usedScene": {
-//          "abilities": [
-//            "EntryAbility"
-//          ],
-//          "when": "always"
-//        }
-//      },
-//       {
-//        "name": "ohos.permission.SET_WINDOW_TRANSPARENT"
-//      }
-//      {
-//        "name": "ohos.permission.READ_WRITE_DOWNLOAD_DIRECTORY",
-//        "reason": "$string:reason_read_write_download_directory",
-//        "usedScene": {
-//          "abilities": [
-//            "EntryAbility"
-//          ],
-//          "when": "always"
-//        }
-//      }
-    ],
     "abilities": [
       {
         "name": "EntryAbility",
+        "continuable": true,
         "srcEntry": "./ets/entryability/EntryAbility.ets",
-        "description": "$string:EntryAbility_desc",
-        "icon": "$media:layered_image",
-        "label": "$string:EntryAbility_label",
+        "label": "$string:product_name",
+        "icon": "$media:icon",
         "startWindowIcon": "$media:icon",
-        "startWindowBackground": "$color:start_window_background",
+        "startWindowBackground": "$color:canvas",
         "exported": true,
         "orientation": "auto_rotation_restricted",
-        "backgroundModes": [
-          "audioPlayback",
-          "taskKeeping",
-          "dataTransfer",
-        ],
         "skills": [
           {
             "entities": [
@@ -88,34 +31,58 @@
               "action.system.home"
             ]
           }
+        ],
+        "backgroundModes": [
+          "audioPlayback",
+          "dataTransfer"
         ]
       }
     ],
     "extensionAbilities": [
       {
         "name": "EntryBackupAbility",
-        "srcEntry": "./ets/entrybackupability/EntryBackupAbility.ets",
+        "srcEntry": "./ets/upgrade/EntryBackupAbility.ets",
         "type": "backup",
         "exported": false,
         "metadata": [
-          {
-            "name": "ohos.extension.backup",
-            "resource": "$profile:backup_config"
-          }
-        ],
+          { "name": "ohos.extension.backup", "resource": "$profile:backup_config" }
+        ]
       },
       {
         "name": "EntryFormAbility",
-        "srcEntry": "./ets/entryformability/EntryFormAbility.ets",
-        "label": "$string:EntryFormAbility_label",
-        "description": "$string:EntryFormAbility_desc",
+        "srcEntry": "./ets/widget/EntryFormAbility.ets",
+        "label": "$string:form_music",
+        "description": "$string:form_description",
         "type": "form",
         "metadata": [
-          {
-            "name": "ohos.extension.form",
-            "resource": "$profile:form_config"
-          }
+          { "name": "ohos.extension.form", "resource": "$profile:form_config" }
         ]
+      }
+    ],
+    "requestPermissions": [
+      { "name": "ohos.permission.VIBRATE" },
+      {
+        "name": "ohos.permission.SYSTEM_FLOAT_WINDOW",
+        "reason": "$string:float_reason",
+        "usedScene": { "abilities": ["EntryAbility"], "when": "always" }
+      },
+      {
+        "name": "ohos.permission.DISTRIBUTED_DATASYNC",
+        "reason": "$string:sync_reason",
+        "usedScene": { "abilities": ["EntryAbility"], "when": "inuse" }
+      },
+      {
+        "name": "ohos.permission.INTERNET"
+      },
+      {
+        "name": "ohos.permission.KEEP_BACKGROUND_RUNNING",
+        "reason": "$string:background_reason",
+        "usedScene": {
+          "abilities": [
+            "EntryAbility"
+          ],
+          "when": "always"
+        }
       }
     ]
   }

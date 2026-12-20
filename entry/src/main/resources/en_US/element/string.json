@@ -1,732 +1,1984 @@
 {
   "string": [
     {
-      "name": "module_desc",
-      "value": "Main Module"
+      "name": "product_name",
+      "value": "MusicEnjoy"
     },
     {
-      "name": "EntryAbility_desc",
-      "value": "Cloud Share Community, connecting to your private audio and video library."
+      "name": "appearance",
+      "value": "Personalization"
     },
     {
-      "name": "EntryAbility_label",
-      "value": "Cloud Share"
+      "name": "mode",
+      "value": "Appearance"
     },
     {
-      "name": "reason_keep_background_running",
-      "value": "Keep running in the background"
+      "name": "system",
+      "value": "System"
     },
     {
-      "name": "back",
+      "name": "light",
+      "value": "Light"
+    },
+    {
+      "name": "dark",
+      "value": "Dark"
+    },
+    {
+      "name": "accent",
+      "value": "Accent color"
+    },
+    {
+      "name": "blue",
+      "value": "Ocean"
+    },
+    {
+      "name": "violet",
+      "value": "Violet"
+    },
+    {
+      "name": "rose",
+      "value": "Rose"
+    },
+    {
+      "name": "green",
+      "value": "Pine"
+    },
+    {
+      "name": "reset",
+      "value": "Restore defaults"
+    },
+    {
+      "name": "save_failed",
+      "value": "Changes could not be saved. Previous settings will return on restart."
+    },
+    {
+      "name": "preview",
+      "value": "Theme preview"
+    },
+    {
+      "name": "legacy_title",
+      "value": "Previous library"
+    },
+    {
+      "name": "legacy_hint",
+      "value": "Preview data on this device before merging. Credentials are never imported."
+    },
+    {
+      "name": "legacy_action",
+      "value": "Check previous data"
+    },
+    {
+      "name": "legacy_error",
+      "value": "Could not read previous data. Try again later."
+    },
+    {
+      "name": "legacy_empty",
+      "value": "No previous library records found on this device."
+    },
+    {
+      "name": "legacy_sources",
+      "value": "Configured sources"
+    },
+    {
+      "name": "legacy_queue",
+      "value": "Queued tracks"
+    },
+    {
+      "name": "legacy_lists",
+      "value": "Combined playlists"
+    },
+    {
+      "name": "legacy_tracks",
+      "value": "Playlist entries including repeats"
+    },
+    {
+      "name": "legacy_history",
+      "value": "Listening records"
+    },
+    {
+      "name": "legacy_warning",
+      "value": "Some records need review. Counts are provisional. Original data is unchanged."
+    },
+    {
+      "name": "legacy_invalid",
+      "value": "Invalid data or count mismatches"
+    },
+    {
+      "name": "legacy_conflicts",
+      "value": "Conflicting records"
+    },
+    {
+      "name": "legacy_unresolved",
+      "value": "Unresolved source references"
+    },
+    {
+      "name": "legacy_orphans",
+      "value": "Track lists without a playlist"
+    },
+    {
+      "name": "services",
+      "value": "Music services"
+    },
+    {
+      "name": "provider_netease",
+      "value": "NetEase Cloud Music"
+    },
+    {
+      "name": "provider_omsp",
+      "value": "OMSP music service"
+    },
+    {
+      "name": "netease_note",
+      "value": "Sign in directly on this device without setting up a server."
+    },
+    {
+      "name": "omsp_note",
+      "value": "Connect to a trusted server with a QR code or token."
+    },
+    {
+      "name": "scan_netease",
+      "value": "Scan with NetEase Cloud Music on another device."
+    },
+    {
+      "name": "scan_omsp",
+      "value": "Scan using the app for this service."
+    },
+    {
+      "name": "scan_confirm",
+      "value": "Code scanned. Confirm sign-in on your phone."
+    },
+    {
+      "name": "scan_retry",
+      "value": "Unable to check the code. Retrying…"
+    },
+    {
+      "name": "scan_loading",
+      "value": "Requesting a QR code…"
+    },
+    {
+      "name": "scan_expired",
+      "value": "This QR code expired. Generate a new one."
+    },
+    {
+      "name": "scan_generate",
+      "value": "Generate QR code"
+    },
+    {
+      "name": "account_verifying",
+      "value": "Verifying account…"
+    },
+    {
+      "name": "account_saving",
+      "value": "Saving on this device…"
+    },
+    {
+      "name": "account_storage_error",
+      "value": "Unable to save credentials. Sign in again."
+    },
+    {
+      "name": "account_failed",
+      "value": "Sign-in failed. Check your connection and credentials."
+    },
+    {
+      "name": "account_connect",
+      "value": "Sign in with token"
+    },
+    {
+      "name": "account_cancel",
+      "value": "Cancel"
+    },
+    {
+      "name": "account_saved",
+      "value": "Saved on this device. Connection not yet verified."
+    },
+    {
+      "name": "account_connected",
+      "value": "Verified and saved on this device."
+    },
+    {
+      "name": "account_signout",
+      "value": "Sign out"
+    },
+    {
+      "name": "account_forget",
+      "value": "Remove credentials from this device"
+    },
+    {
+      "name": "account_unavailable",
+      "value": "Cannot access saved credentials. Unlock your device and retry."
+    },
+    {
+      "name": "account_retry",
+      "value": "Retry"
+    },
+    {
+      "name": "account_signin",
+      "value": "Sign in"
+    },
+    {
+      "name": "omsp_address",
+      "value": "HTTPS server URL"
+    },
+    {
+      "name": "omsp_token",
+      "value": "Token (leave blank to scan)"
+    },
+    {
+      "name": "omsp_address_error",
+      "value": "Enter a valid HTTPS server URL."
+    },
+    {
+      "name": "account_check",
+      "value": "Check connection"
+    },
+    {
+      "name": "account_offline",
+      "value": "Could not verify the connection. Saved credentials were kept."
+    },
+    {
+      "name": "source_ncm",
+      "value": "NetEase"
+    },
+    {
+      "name": "source_omsp",
+      "value": "OMSP"
+    },
+    {
+      "name": "unavailable",
+      "value": "Unavailable"
+    },
+    {
+      "name": "return_results",
       "value": "Back"
     },
     {
-      "name": "homepage",
-      "value": "Home"
+      "name": "search_music",
+      "value": "Search music"
+    },
+    {
+      "name": "search_action",
+      "value": "Search"
+    },
+    {
+      "name": "songs",
+      "value": "Songs"
+    },
+    {
+      "name": "playlists",
+      "value": "Playlists"
+    },
+    {
+      "name": "albums",
+      "value": "Albums"
+    },
+    {
+      "name": "artists",
+      "value": "Artists"
+    },
+    {
+      "name": "my_lists",
+      "value": "My playlists"
+    },
+    {
+      "name": "fetching",
+      "value": "Loading…"
+    },
+    {
+      "name": "music_error",
+      "value": "Unable to connect to music services."
+    },
+    {
+      "name": "ncm_error",
+      "value": "NetEase Cloud Music could not load."
+    },
+    {
+      "name": "omsp_error",
+      "value": "The OMSP service could not load."
+    },
+    {
+      "name": "connect_music",
+      "value": "Sign in to NetEase Cloud Music or connect an OMSP service to browse playlists and search."
+    },
+    {
+      "name": "no_match",
+      "value": "No matching results."
+    },
+    {
+      "name": "no_tracks",
+      "value": "This list is empty."
+    },
+    {
+      "name": "play_failed",
+      "value": "Playback failed. Retry or choose another track."
+    },
+    {
+      "name": "prev_song",
+      "value": "Previous track"
+    },
+    {
+      "name": "next_song",
+      "value": "Next track"
+    },
+    {
+      "name": "play_music",
+      "value": "Play"
+    },
+    {
+      "name": "pause_music",
+      "value": "Pause"
     },
     {
       "name": "settings",
       "value": "Settings"
     },
     {
-      "name": "search",
-      "value": "Search"
+      "name": "mode_sequence",
+      "value": "In order"
     },
     {
-      "name": "library",
-      "value": "Library"
+      "name": "mode_loop",
+      "value": "Repeat all"
     },
     {
-      "name": "song",
-      "value": "Songs"
+      "name": "mode_single",
+      "value": "Repeat one"
     },
     {
-      "name": "album",
-      "value": "Albums"
+      "name": "mode_shuffle",
+      "value": "Shuffle"
     },
     {
-      "name": "playlist",
-      "value": "Playlists"
+      "name": "queue_title",
+      "value": "Play queue"
     },
     {
-      "name": "artist",
-      "value": "Artists"
+      "name": "dismiss_queue",
+      "value": "Close queue"
     },
     {
-      "name": "setting_player",
-      "value": "Playback Settings"
+      "name": "resume_focus",
+      "value": "Resume after interruptions"
     },
     {
-      "name": "setting_auto_cache_next",
-      "value": "Auto-cache Next Song"
+      "name": "resume_focus_detail",
+      "value": "Resume when a temporary interruption ends. Stay paused after disconnecting headphones or pausing manually."
     },
     {
-      "name": "setting_interrupting_continue",
-      "value": "Continue Playing After Interruption"
+      "name": "media_limited",
+      "value": "System controls or background playback are unavailable."
     },
     {
-      "name": "setting_player_lyric",
-      "value": "Scrolling Lyrics in Playback Center"
+      "name": "queue_storage_error",
+      "value": "Could not read or save the playback queue."
     },
     {
-      "name": "setting_playing_level",
-      "value": "Playback Quality"
+      "name": "background_reason",
+      "value": "Keep playing music while the screen is locked or another app is in use."
     },
     {
-      "name": "setting_download_level",
-      "value": "Download Quality"
+      "name": "lyrics",
+      "value": "Lyrics"
     },
     {
-      "name": "setting_playing_cache",
-      "value": "Maximum Playback Cache"
+      "name": "lyric_translation",
+      "value": "Translation"
     },
     {
-      "name": "setting_playing_cache_desc",
-      "value": "Set the maximum playback cache, measured in items. If this value is exceeded, the oldest cache will be automatically cleared."
+      "name": "lyric_phonetic",
+      "value": "Phonetic"
     },
     {
-      "name": "setting_cache",
-      "value": "Cache Settings"
+      "name": "lyric_original",
+      "value": "Original"
     },
     {
-      "name": "setting_request_cache_expire",
-      "value": "Request Cache Expiration Time"
+      "name": "lyric_problem",
+      "value": "Unable to load lyrics."
     },
     {
-      "name": "setting_request_cache_expire_desc",
-      "value": "Set the request cache expiration time in days. If set to 0, requests will not be cached."
+      "name": "lyric_none",
+      "value": "No synced lyrics for this track."
     },
     {
-      "name": "setting_about",
-      "value": "About This App"
+      "name": "lyric_start",
+      "value": "Start playback to load lyrics."
     },
     {
-      "name": "setting_feedback",
-      "value": "Feedback & Suggestions"
+      "name": "lyric_follow",
+      "value": "Follow current line"
     },
     {
-      "name": "setting_privacy",
-      "value": "Privacy Policy Agreement"
+      "name": "accent_orange",
+      "value": "Orange"
     },
     {
-      "name": "setting_clear_cache_song",
-      "value": "Clear All Song Cache"
+      "name": "accent_red",
+      "value": "Red"
     },
     {
-      "name": "setting_clear_cache_request",
-      "value": "Clear All Request Cache"
+      "name": "accent_yellow",
+      "value": "Yellow"
     },
     {
-      "name": "EntryFormAbility_desc",
-      "value": "Music Service Widget"
+      "name": "accent_none",
+      "value": "Mono"
     },
     {
-      "name": "EntryFormAbility_label",
-      "value": "Service Widget"
+      "name": "match_cover",
+      "value": "Match album artwork"
     },
     {
-      "name": "widget_display_name_recommended",
-      "value": "Music Recommendations"
+      "name": "match_detail",
+      "value": "Use your chosen accent for missing or monochrome artwork."
     },
     {
-      "name": "widget_desc_recommended",
-      "value": "Recommend Music to You"
+      "name": "rhythm",
+      "value": "Reactive lyrics"
     },
     {
-      "name": "widget_display_name_control",
-      "value": "Music Control"
+      "name": "rhythm_detail",
+      "value": "Bass, mids and treble animate the active line and meter during playback."
     },
     {
-      "name": "widget_desc_control",
-      "value": "Music Control Widget"
+      "name": "expand_player",
+      "value": "Expand player"
     },
     {
-      "name": "my_playlist",
-      "value": "My Playlist"
+      "name": "collapse_player",
+      "value": "Collapse player"
     },
     {
-      "name": "reason_read_write_download_directory",
-      "value": "Read and write to the download directory"
+      "name": "now_playing",
+      "value": "Now playing"
     },
     {
-      "name": "download",
-      "value": "Downloads"
+      "name": "nav_home",
+      "value": "Discover"
     },
     {
-      "name": "all_playlists",
-      "value": "All."
+      "name": "nav_local",
+      "value": "Local"
     },
     {
-      "name": "custom_playlists",
-      "value": "Cust."
+      "name": "nav_cloud",
+      "value": "Cloud"
     },
     {
-      "name": "collection_playlists",
-      "value": "Coll."
+      "name": "rec_daily",
+      "value": "Daily"
     },
     {
-      "name": "hot_songs",
-      "value": "Hot Songs"
+      "name": "rec_fresh",
+      "value": "Explore"
     },
     {
-      "name": "recommended_artists",
-      "value": "Featured Artists"
+      "name": "rec_familiar",
+      "value": "Familiar"
     },
     {
-      "name": "recommended_playlists",
-      "value": "Featured Playlists"
+      "name": "rec_lists",
+      "value": "Picked for you"
     },
     {
-      "name": "chart",
-      "value": "Chart"
+      "name": "rec_charts",
+      "value": "Charts"
     },
     {
-      "name": "rotate",
-      "value": "Rotate"
+      "name": "rec_tracks",
+      "value": "Daily picks"
     },
     {
-      "name": "no_download_tasks",
-      "value": "No download tasks."
+      "name": "rec_refresh",
+      "value": "Refresh recommendations"
     },
     {
-      "name": "no_recommendations",
-      "value": "No recommendations."
+      "name": "rec_empty",
+      "value": "No recommendations yet"
     },
     {
-      "name": "search_songs",
-      "value": "Search Songs..."
+      "name": "rec_partial",
+      "value": "Some recommendations are unavailable"
     },
     {
-      "name": "play_all",
+      "name": "songs_all",
       "value": "Play all"
     },
     {
-      "name": "download_all_songs",
-      "value": "Download all"
+      "name": "song_options",
+      "value": "Favorites and playlists"
     },
     {
-      "name": "search_what_you_want",
-      "value": "Search for what you want..."
+      "name": "local_new",
+      "value": "New playlist"
     },
     {
-      "name": "start_search",
-      "value": "Please start searching."
+      "name": "local_name",
+      "value": "Playlist name"
     },
     {
-      "name": "search_no_result",
-      "value": "No results found."
+      "name": "local_rename",
+      "value": "Rename"
     },
     {
-      "name": "play_this_playlist",
-      "value": "Play this playlist"
+      "name": "local_delete",
+      "value": "Delete playlist"
     },
     {
-      "name": "add_to_play_next",
-      "value": "Add to play next"
+      "name": "local_confirm",
+      "value": "Delete this local playlist and its entries from all accounts? This cannot be undone."
     },
     {
-      "name": "playing_list",
-      "value": "Playing List"
+      "name": "local_remove",
+      "value": "Remove"
     },
     {
-      "name": "download_this_song",
-      "value": "Download this song"
+      "name": "local_add",
+      "value": "Add"
     },
     {
-      "name": "scheduled_shutdown",
-      "value": "Scheduled shutdown"
+      "name": "local_save",
+      "value": "Save"
     },
     {
-      "name": "set_scheduled_shutdown",
-      "value": "Set scheduled shutdown"
+      "name": "local_description",
+      "value": "Mix songs from different services. Only tracks from signed-in accounts are shown."
     },
     {
-      "name": "select_time",
-      "value": "Select time"
+      "name": "local_hearts",
+      "value": "Verified favorites"
     },
     {
-      "name": "custom_time",
-      "value": "Custom time"
+      "name": "heart_detail",
+      "value": "Sync all NetEase likes from Cloud playlists. OMSP only shows songs verified individually on this device."
     },
     {
-      "name": "minute",
-      "value": "mins"
+      "name": "heart_yes",
+      "value": "Remove favorite"
     },
     {
-      "name": "download_successful",
-      "value": "Download successful"
+      "name": "heart_no",
+      "value": "Favorite"
     },
     {
-      "name": "added_to_the_download_queue",
-      "value": "Added to the download queue"
+      "name": "heart_unknown",
+      "value": "Favorite status unavailable. Choose the desired state."
     },
     {
-      "name": "no_songs_available",
-      "value": "No songs available"
+      "name": "heart_error",
+      "value": "The service did not confirm this change. Try again."
     },
     {
-      "name": "no_playback_available",
-      "value": "No playback available"
+      "name": "heart_cache",
+      "value": "Service updated, but the local copy could not be saved."
     },
     {
-      "name": "unknown_artist",
-      "value": "Unknown artist"
+      "name": "local_read",
+      "value": "Cannot read playlists. Local changes are paused."
     },
     {
-      "name": "edit",
-      "value": "Edit"
+      "name": "local_write",
+      "value": "Could not save. Previous entries have been preserved."
     },
     {
-      "name": "delete",
-      "value": "Delete"
+      "name": "local_invalid",
+      "value": "Choose a unique name of up to 60 characters."
     },
     {
-      "name": "delete_data_source",
-      "value": "Delete data source"
+      "name": "local_organize",
+      "value": "Organize in local playlists"
     },
     {
-      "name": "whether_to_delete_data_source",
-      "value": "Whether to delete data source "
+      "name": "local_empty",
+      "value": "Use the menu beside a song to add it here."
     },
     {
-      "name": "cancel",
-      "value": "Cancel"
-    },
-    {
-      "name": "data_source_deleted",
-      "value": "Data source deleted."
-    },
-    {
-      "name": "scan_the_QR_code_log",
-      "value": "Alternatively, scan the QR code to log in"
-    },
-    {
-      "name": "reacquire_QR_code",
-      "value": "Reacquire QR code"
-    },
-    {
-      "name": "data_source_name",
-      "value": "Data source name *"
-    },
-    {
-      "name": "please_input_data_source_name",
-      "value": "Please input data source name"
-    },
-    {
-      "name": "data_source_name_address",
-      "value": "Data source name address *"
-    },
-    {
-      "name": "please_input_data_source_name_address",
-      "value": "Please input data source name address"
-    },
-    {
-      "name": "data_source_description",
-      "value": "Data source description"
-    },
-    {
-      "name": "please_input_data_source_description",
-      "value": "Please input data source description"
-    },
-    {
-      "name": "next_step",
-      "value": "Next step"
-    },
-    {
-      "name": "token_credential",
-      "value": "Token credential"
-    },
-    {
-      "name": "please_input_token_credential",
-      "value": "Please input token credential"
-    },
-    {
-      "name": "save_changes",
-      "value": "Save changes"
-    },
-    {
-      "name": "confirm_to_add",
-      "value": "Confirm to add"
-    },
-    {
-      "name": "acquire_QR_code",
-      "value": "Acquire QR code"
-    },
-    {
-      "name": "token_acquired",
-      "value": "Token acquired"
-    },
-    {
-      "name": "add_data_source",
-      "value": "Add data source"
-    },
-    {
-      "name": "add_the_first_data_source",
-      "value": "Add the first data source"
-    },
-    {
-      "name": "please_scan_QR_code",
-      "value": "Please scan QR code"
-    },
-    {
-      "name": "QR_code_generation_failed",
-      "value": "QR code generation failed"
-    },
-    {
-      "name": "please_enter_the_token_credential",
-      "value": "Please enter the token credential"
-    },
-    {
-      "name": "data_source_updated",
-      "value": "Data source updated"
-    },
-    {
-      "name": "data_source_added",
-      "value": "Data source added"
-    },
-    {
-      "name": "no_playable_songs",
-      "value": "No playable songs"
-    },
-    {
-      "name": "removed_from_the_playlist",
-      "value": "Removed from the playlist"
-    },
-    {
-      "name": "quality_standard",
-      "value": "Standard"
-    },
-    {
-      "name": "quality_higher",
-      "value": "Higher"
-    },
-    {
-      "name": "quality_ex_high",
-      "value": "ExHigh"
-    },
-    {
-      "name": "quality_lossless",
-      "value": "Lossless"
-    },
-    {
-      "name": "quality_hires",
-      "value": "Hi-Res"
-    },
-    {
-      "name": "system_rotary_switch",
-      "value": "Controlled By System Rotary Switch"
-    },
-    {
-      "name": "custom_settings",
-      "value": "Custom Settings"
-    },
-    {
-      "name": "mini_music_control_bottom",
-      "value": "Mini Music Control At Bottom"
-    },
-    {
-      "name": "swipe_cover_switch_songs",
-      "value": "Swipe Cover To Switch Songs"
-    },
-    {
-      "name": "no_download_link_found",
-      "value": "No download link found"
-    },
-    {
-      "name": "release_refresh",
-      "value": "Refresh←Release"
-    },
-    {
-      "name": "release_settings",
-      "value": "Settings←Release"
-    },
-    {
-      "name": "release_search",
-      "value": "Search←Release"
-    },
-    {
-      "name": "pull_refresh",
-      "value": "Refresh←Pull"
-    },
-    {
-      "name": "release_back",
-      "value": "Back←Release"
-    },
-    {
-      "name": "blank",
-      "value": ""
-    },
-    {
-      "name": "confirm",
-      "value": "Confirm"
-    },
-    {
-      "name": "Lyic_desktop",
-      "value": "Lyric Can In Desktop"
-    },
-    {
-      "name": "simultaneous_playback",
-      "value": "Allow Simultaneous Playback"
-    },
-    {
-      "name": "no_lyric_available",
-      "value": "No Lyric Available"
-    },
-    {
-      "name": "enable_sidebar_ui",
-      "value": "Enable Sidebar UI"
-    },
-    {
-      "name": "vivid",
-      "value": "Audio Vivid"
-    },
-    {
-      "name": "flip_mute",
-      "value": "Flip Mute"
-    },
-    {
-      "name": "aggregation",
-      "value": "Aggregation"
-    },
-    {
-      "name": "statistics",
-      "value": "Statistics"
-    },
-    {
-      "name": "no_aggregation_playlist",
-      "value": "No Aggregation Playlists"
-    },
-    {
-      "name": "create_playlist",
-      "value": "Create Playlist"
-    },
-    {
-      "name": "edit_playlist_info",
-      "value": "Edit Playlist Info"
-    },
-    {
-      "name": "add_to_playlist",
-      "value": "Add To Playlist"
-    },
-    {
-      "name": "delete_playlist",
-      "value": "Delete The Playlist"
-    },
-    {
-      "name": "delete_song",
-      "value": "Delete The Song"
-    },
-    {
-      "name": "delete_source_desc",
-      "value": "This will delete all songs from your aggregated playlist that belong to this data source!!!"
-    },
-    {
-      "name": "playlist_name",
-      "value": "Playlist Name"
-    },
-    {
-      "name": "playlist_description",
-      "value": "Playlist Description"
-    },
-    {
-      "name": "playlist_name_placeholder",
-      "value": "Please enter the playlist name"
-    },
-    {
-      "name": "playlist_desc_placeholder",
-      "value": "Please enter the playlist description"
-    },
-    {
-      "name": "default_playlist_name",
-      "value": "Default Playlist"
-    },
-    {
-      "name": "default_playlist_desc",
-      "value": "This is a local aggregated playlist"
-    },
-    {
-      "name": "has_been_downloaded",
-      "value": "Downloaded"
-    },
-    {
-      "name": "has_been_cached",
-      "value": "Cached"
-    },
-    {
-      "name": "privacy_policy_title",
-      "value": "Privacy Policy"
-    },
-    {
-      "name": "privacy_policy_main_text",
-      "value": "To provide you with better services, we need your consent to our privacy policy."
-    },
-    {
-      "name": "privacy_policy_detail_text",
-      "value": "The policy contains detailed information about how we collect, use, and protect your personal information."
-    },
-    {
-      "name": "privacy_policy_link_prefix",
-      "value": "Click to view the complete"
-    },
-    {
-      "name": "privacy_policy_link_text",
-      "value": "Privacy Policy"
-    },
-    {
-      "name": "privacy_policy_agree",
-      "value": "Agree"
-    },
-    {
-      "name": "privacy_policy_disagree",
-      "value": "Disagree"
-    },
-    {
-      "name": "privacy_policy_required_message",
-      "value": "You need to agree to the privacy policy to use this application"
-    },
-    {
-      "name": "setting_fade_in_fade_out",
-      "value": "Fade In And Fade Out"
-    },
-    {
-      "name": "copied_to_clipboard",
-      "value": "Copied to clipboard"
-    },
-    {
-      "name": "copy_failed",
-      "value": "Copy failed"
-    },
-    {
-      "name": "slide_up_hide_title",
-      "value": "Slide Up To Hide Title"
-    },
-    {
-      "name": "reason_float_lyrics_window",
-      "value": "Enable floating lyrics window"
-    },
-    {
-      "name": "setting_style_and_function",
-      "value": "Function And Style Settings"
-    },
-    {
-      "name": "playing_title_show_lyrics",
-      "value": "Show Lyrics Above Playback"
-    },
-    {
-      "name": "for_you",
-      "value": "For You"
-    },
-    {
-      "name": "daily_recommend",
-      "value": "Daily Mix"
-    },
-    {
-      "name": "favorite_songs",
-      "value": "Favorite Songs"
-    },
-    {
-      "name": "filter_all",
+      "name": "cloud_all",
       "value": "All"
     },
     {
-      "name": "filter_songs",
-      "value": "Songs"
+      "name": "cloud_empty",
+      "value": "No playlists from this service"
     },
     {
-      "name": "filter_playlists",
-      "value": "Playlists"
+      "name": "rec_more",
+      "value": "More tracks"
     },
     {
-      "name": "filter_artists",
-      "value": "Artists"
+      "name": "listening_title",
+      "value": "Listening activity"
     },
     {
-      "name": "filter_albums",
-      "value": "Albums"
+      "name": "listening_history",
+      "value": "Recent"
     },
     {
-      "name": "view_more",
-      "value": "View More"
+      "name": "listening_summary",
+      "value": "Statistics"
     },
     {
-      "name": "compact_view",
-      "value": "Compact View"
+      "name": "listening_empty",
+      "value": "Listen for a few seconds to start your history."
     },
     {
-      "name": "grid_view",
-      "value": "Grid View"
+      "name": "listening_slots",
+      "value": "Listening by time of day"
     },
     {
-      "name": "downloading",
-      "value": "DLing"
+      "name": "listening_artists",
+      "value": "Top artists"
     },
     {
-      "name": "download_history",
-      "value": "History"
+      "name": "listening_total",
+      "value": "Plays"
     },
     {
-      "name": "waiting",
+      "name": "listening_minutes",
+      "value": "Minutes"
+    },
+    {
+      "name": "listening_unique",
+      "value": "Tracks"
+    },
+    {
+      "name": "listening_help",
+      "value": "History starts when audio plays. A play counts after 5 seconds or half a shorter track. Times are local. Statistics cover the latest 1,000 distinct tracks per account."
+    },
+    {
+      "name": "listening_read",
+      "value": "History could not be read. The original file is unchanged."
+    },
+    {
+      "name": "listening_write",
+      "value": "History could not be saved. The app will retry."
+    },
+    {
+      "name": "slot_late",
+      "value": "Night"
+    },
+    {
+      "name": "slot_morning",
+      "value": "Morning"
+    },
+    {
+      "name": "slot_day",
+      "value": "Afternoon"
+    },
+    {
+      "name": "slot_night",
+      "value": "Evening"
+    },
+    {
+      "name": "rec_explain_daily",
+      "value": "From your music services"
+    },
+    {
+      "name": "rec_explain_fresh",
+      "value": "Excludes played and saved tracks"
+    },
+    {
+      "name": "rec_explain_familiar",
+      "value": "Based on recent plays and favorite artists"
+    },
+    {
+      "name": "history_delete",
+      "value": "Delete entry"
+    },
+    {
+      "name": "history_clear",
+      "value": "Clear history"
+    },
+    {
+      "name": "history_confirm_all",
+      "value": "Clear local history and statistics for all signed-in accounts? This cannot be undone."
+    },
+    {
+      "name": "history_confirm_song",
+      "value": "Delete all local plays of this track?"
+    },
+    {
+      "name": "history_confirm",
+      "value": "Delete"
+    },
+    {
+      "name": "sound_title",
+      "value": "Sound and quality"
+    },
+    {
+      "name": "stream_level",
+      "value": "Streaming quality"
+    },
+    {
+      "name": "offline_level",
+      "value": "Download quality"
+    },
+    {
+      "name": "quality_note",
+      "value": "Changes apply to new streams and downloads. Actual bitrate depends on the service. OMSP uses lossless for Hi-Res."
+    },
+    {
+      "name": "q_standard",
+      "value": "Standard"
+    },
+    {
+      "name": "q_high",
+      "value": "High"
+    },
+    {
+      "name": "q_exhigh",
+      "value": "Very high"
+    },
+    {
+      "name": "q_lossless",
+      "value": "Lossless"
+    },
+    {
+      "name": "q_hires",
+      "value": "Hi-Res"
+    },
+    {
+      "name": "sound_eq",
+      "value": "10-band equalizer"
+    },
+    {
+      "name": "sound_drc",
+      "value": "Dynamic range compression"
+    },
+    {
+      "name": "sound_channels",
+      "value": "Channel levels"
+    },
+    {
+      "name": "sound_left",
+      "value": "Left"
+    },
+    {
+      "name": "sound_right",
+      "value": "Right"
+    },
+    {
+      "name": "sound_error",
+      "value": "Some effects could not be applied by this decoder."
+    },
+    {
+      "name": "eq_flat",
+      "value": "Flat"
+    },
+    {
+      "name": "eq_pop",
+      "value": "Pop"
+    },
+    {
+      "name": "eq_rock",
+      "value": "Rock"
+    },
+    {
+      "name": "eq_jazz",
+      "value": "Jazz"
+    },
+    {
+      "name": "eq_classical",
+      "value": "Classical"
+    },
+    {
+      "name": "eq_dance",
+      "value": "Dance"
+    },
+    {
+      "name": "eq_folk",
+      "value": "Folk"
+    },
+    {
+      "name": "eq_rnb",
+      "value": "R&B"
+    },
+    {
+      "name": "eq_voice",
+      "value": "Vocals"
+    },
+    {
+      "name": "eq_electro",
+      "value": "Electronic"
+    },
+    {
+      "name": "drc_normal",
+      "value": "General"
+    },
+    {
+      "name": "drc_speech",
+      "value": "Speech"
+    },
+    {
+      "name": "drc_vocal",
+      "value": "Singing"
+    },
+    {
+      "name": "drc_night",
+      "value": "Night"
+    },
+    {
+      "name": "drc_soft",
+      "value": "Soft"
+    },
+    {
+      "name": "drc_punch",
+      "value": "Punch"
+    },
+    {
+      "name": "drc_radio",
+      "value": "Broadcast"
+    },
+    {
+      "name": "drc_limit",
+      "value": "Limiter"
+    },
+    {
+      "name": "sound_reset",
+      "value": "Reset audio settings"
+    },
+    {
+      "name": "device_music",
+      "value": "Local music"
+    },
+    {
+      "name": "device_label",
+      "value": "Local file"
+    },
+    {
+      "name": "offline_title",
+      "value": "Downloads and local music"
+    },
+    {
+      "name": "offline_import",
+      "value": "Import music"
+    },
+    {
+      "name": "offline_search",
+      "value": "Search local songs or artists"
+    },
+    {
+      "name": "offline_hint",
+      "value": "Choose audio files to import a copy. Downloads are shown for signed-in accounts only."
+    },
+    {
+      "name": "offline_empty",
+      "value": "No matching local music"
+    },
+    {
+      "name": "offline_note",
+      "value": "Completed segments resume when the server confirms the same file. Otherwise the download restarts."
+    },
+    {
+      "name": "offline_error",
+      "value": "Some files could not be read or saved. Check the format and free space."
+    },
+    {
+      "name": "offline_remove",
+      "value": "Delete local copy"
+    },
+    {
+      "name": "offline_confirm",
+      "value": "Delete this audio copy? The original and the cloud track will be kept."
+    },
+    {
+      "name": "offline_download",
+      "value": "Download track"
+    },
+    {
+      "name": "offline_existing",
+      "value": "View downloads"
+    },
+    {
+      "name": "offline_pending",
       "value": "Waiting"
     },
     {
-      "name": "downloading_with_progress",
-      "value": "Downloading"
+      "name": "offline_save",
+      "value": "Saving"
     },
     {
-      "name": "completed",
-      "value": "Completed"
+      "name": "offline_failed",
+      "value": "Download failed. Check network and download access."
     },
     {
-      "name": "no_download_history",
-      "value": "No download history"
-    },
-    {
-      "name": "pause_all",
-      "value": "Pause All"
-    },
-    {
-      "name": "resume_all",
-      "value": "Resume All"
-    },
-    {
-      "name": "clear_completed",
-      "value": "Clear Completed"
-    },
-    {
-      "name": "paused",
+      "name": "offline_paused",
       "value": "Paused"
     },
     {
-      "name": "retrying",
-      "value": "Retrying"
+      "name": "offline_pause",
+      "value": "Pause download"
     },
     {
-      "name": "failed",
-      "value": "Failed"
+      "name": "offline_resume",
+      "value": "Restart download"
     },
     {
-      "name": "waiting_position",
-      "value": "Waiting %s/%s"
+      "name": "offline_cancel",
+      "value": "Cancel download"
     },
     {
-      "name": "retry_count",
-      "value": "Retrying %s/3"
+      "name": "offline_loading",
+      "value": "Downloading"
     },
     {
-      "name": "download_short",
-      "value": "DLs"
+      "name": "offline_in_use",
+      "value": "Switch to another track first"
     },
     {
-      "name": "landscape_mode",
-      "value": "Landscape Mode"
+      "name": "form_music",
+      "value": "Music controls"
     },
     {
-      "name": "pip_lyrics_type",
-      "value": "PIP Lyrics Type"
+      "name": "form_lyrics",
+      "value": "Desktop lyrics"
     },
     {
-      "name": "sub_window_show_type",
-      "value": "Multi Btn Show Type"
+      "name": "form_description",
+      "value": "See the current track and control playback from the home screen."
+    },
+    {
+      "name": "float_reason",
+      "value": "Show lyrics and playback controls over other apps"
+    },
+    {
+      "name": "sync_reason",
+      "value": "Sync playlists across your devices"
+    },
+    {
+      "name": "float_open",
+      "value": "Show floating lyrics"
+    },
+    {
+      "name": "float_close",
+      "value": "Hide floating lyrics"
+    },
+    {
+      "name": "pip_open",
+      "value": "Start lyrics in picture-in-picture"
+    },
+    {
+      "name": "pip_close",
+      "value": "Close picture-in-picture"
+    },
+    {
+      "name": "pip_error",
+      "value": "Picture-in-picture is unavailable. Check device support and system settings."
+    },
+    {
+      "name": "float_error",
+      "value": "Cannot show lyrics. Check permission to display over other apps."
+    },
+    {
+      "name": "window_label",
+      "value": "Lyric windows"
+    },
+    {
+      "name": "sleep_title",
+      "value": "Sleep timer"
+    },
+    {
+      "name": "sleep_hint",
+      "value": "Pause when the timer ends and keep your place."
+    },
+    {
+      "name": "sleep_minutes",
+      "value": "Minutes"
+    },
+    {
+      "name": "sleep_start",
+      "value": "Start timer"
+    },
+    {
+      "name": "sleep_cancel",
+      "value": "Cancel timer"
+    },
+    {
+      "name": "sync_title",
+      "value": "Playlists across devices"
+    },
+    {
+      "name": "sync_help",
+      "value": "Publish here, then merge on another device signed in to the same music accounts. Online tracks are added without replacing existing content. Favorites, files and credentials stay on this device."
+    },
+    {
+      "name": "sync_publish",
+      "value": "Publish playlists"
+    },
+    {
+      "name": "sync_merge",
+      "value": "Merge from other devices"
+    },
+    {
+      "name": "sync_withdraw",
+      "value": "Withdraw this publication"
+    },
+    {
+      "name": "sync_sent",
+      "value": "Saved to the distributed store. Waiting for system sync."
+    },
+    {
+      "name": "sync_merged",
+      "value": "Merged playlists for matching accounts."
+    },
+    {
+      "name": "sync_waiting",
+      "value": "No playlists received from other devices yet."
+    },
+    {
+      "name": "sync_failed",
+      "value": "Could not sync. Check device connectivity and music accounts."
+    },
+    {
+      "name": "sync_removed",
+      "value": "Publication withdrawn. Previously merged playlists remain intact."
+    },
+    {
+      "name": "sync_empty",
+      "value": "There are no online songs to publish."
+    },
+    {
+      "name": "sync_denied",
+      "value": "Allow multi-device collaboration and try again."
+    },
+    {
+      "name": "handoff_error",
+      "value": "Could not continue. Check that both devices use the same music account."
+    },
+    {
+      "name": "handoff_help",
+      "value": "Use system continuation for the current online track. Both devices must be signed in to the same music account."
+    },
+    {
+      "name": "float_local",
+      "value": "Lyrics are shown in an app window. Use picture-in-picture when switching apps."
+    },
+    {
+      "name": "import_preview",
+      "value": "Eligible legacy data"
+    },
+    {
+      "name": "import_apply",
+      "value": "Merge into this device"
+    },
+    {
+      "name": "import_skipped",
+      "value": "Skipped track entries"
+    },
+    {
+      "name": "import_accounts",
+      "value": "Sign in to the same account using the original OMSP address and check again. Conflicting entries and records beyond capacity are skipped."
+    },
+    {
+      "name": "import_detail",
+      "value": "Keep existing playlists and history. Restore an empty queue paused. Import compatible audio, color mode and interruption preferences only if unset. Legacy plays do not add minutes or time-of-day counts."
+    },
+    {
+      "name": "import_done",
+      "value": "Merge complete. Original data is unchanged."
+    },
+    {
+      "name": "import_failed",
+      "value": "Some data could not be saved. Check and retry. Imported plays will not be counted twice."
+    },
+    {
+      "name": "listening_imported",
+      "value": "The total includes %d plays from the previous version. Listening time and time of day only include plays recorded in this version."
+    },
+    {
+      "name": "net_add",
+      "value": "Add to cloud playlist"
+    },
+    {
+      "name": "net_remove",
+      "value": "Remove track"
+    },
+    {
+      "name": "net_empty",
+      "value": "No editable NetEase playlists"
+    },
+    {
+      "name": "net_name",
+      "value": "NetEase playlist name (up to 40 characters)"
+    },
+    {
+      "name": "net_rename",
+      "value": "Rename"
+    },
+    {
+      "name": "net_create",
+      "value": "Create"
+    },
+    {
+      "name": "net_delete",
+      "value": "Delete playlist"
+    },
+    {
+      "name": "net_sync",
+      "value": "Sync all NetEase likes to this device"
+    },
+    {
+      "name": "net_follow",
+      "value": "Save playlist"
+    },
+    {
+      "name": "net_unfollow",
+      "value": "Unsave playlist"
+    },
+    {
+      "name": "net_confirm",
+      "value": "Change “%s” in the cloud? This affects your other devices."
+    },
+    {
+      "name": "net_cancel",
+      "value": "Cancel"
+    },
+    {
+      "name": "net_failed",
+      "value": "Could not finish. Refresh your playlists or check your account."
+    },
+    {
+      "name": "net_count",
+      "value": "Synced %d liked songs"
+    },
+    {
+      "name": "net_done",
+      "value": "Cloud playlist updated"
+    },
+    {
+      "name": "old_download",
+      "value": "Previous downloads"
+    },
+    {
+      "name": "old_copy",
+      "value": "Copy available audio into this library"
+    },
+    {
+      "name": "old_detail",
+      "value": "Copies audio for the current OMSP account and keeps the original files. Extra storage is required."
+    },
+    {
+      "name": "old_added",
+      "value": "Copied %d tracks, skipped %d records"
+    },
+    {
+      "name": "old_unreadable",
+      "value": "Could not read the previous download index. Other data can still be merged."
+    },
+    {
+      "name": "clock_open",
+      "value": "Night clock"
+    },
+    {
+      "name": "clock_exit",
+      "value": "Exit"
+    },
+    {
+      "name": "clock_dim",
+      "value": "Auto dim"
+    },
+    {
+      "name": "clock_size",
+      "value": "Size"
+    },
+    {
+      "name": "disc_style",
+      "value": "Vinyl artwork"
+    },
+    {
+      "name": "lyric_size",
+      "value": "Lyric size"
+    },
+    {
+      "name": "text_small",
+      "value": "Small"
+    },
+    {
+      "name": "text_normal",
+      "value": "Regular"
+    },
+    {
+      "name": "text_large",
+      "value": "Large"
+    },
+    {
+      "name": "lyric_center",
+      "value": "Center lyrics"
+    },
+    {
+      "name": "heart_check",
+      "value": "Check like status"
+    },
+    {
+      "name": "clock_notice",
+      "value": "The clock keeps the screen on. Tap for controls or swipe down to exit."
+    },
+    {
+      "name": "split_reset",
+      "value": "Drag to resize panes. Tap to reset."
+    },
+    {
+      "name": "lrc_import",
+      "value": "Attach local LRC lyrics"
+    },
+    {
+      "name": "backup_title",
+      "value": "Library backup and restore"
+    },
+    {
+      "name": "backup_note",
+      "value": "Exports local playlists, cached likes and history for signed-in accounts as plain JSON. Excludes device-only tracks, audio files and credentials. Sign in to the same accounts to merge on this device."
+    },
+    {
+      "name": "backup_export",
+      "value": "Export"
+    },
+    {
+      "name": "backup_read",
+      "value": "Choose backup"
+    },
+    {
+      "name": "backup_saved",
+      "value": "Backup saved"
+    },
+    {
+      "name": "backup_empty",
+      "value": "No eligible records for these accounts."
+    },
+    {
+      "name": "backup_preview",
+      "value": "Matched %d playlist entries and %d history records. Skipped %d. The higher play count wins for each track."
+    },
+    {
+      "name": "backup_merged",
+      "value": "Restore complete. Skipped %d records."
+    },
+    {
+      "name": "backup_error",
+      "value": "Could not finish. Check accounts, file format and free space. Maximum file size is 16 MiB. Retrying a partial merge is safe."
+    },
+    {
+      "name": "download_confirm",
+      "value": "Add up to %d songs to downloads? Duplicates will be skipped."
+    },
+    {
+      "name": "download_batch",
+      "value": "Download selection"
+    },
+    {
+      "name": "list_filter",
+      "value": "Search this list"
+    },
+    {
+      "name": "batch_pause",
+      "value": "Pause all"
+    },
+    {
+      "name": "batch_resume",
+      "value": "Resume all"
+    },
+    {
+      "name": "source_number",
+      "value": "OMSP %d"
+    },
+    {
+      "name": "remove_source",
+      "value": "Remove empty source"
+    },
+    {
+      "name": "add_source",
+      "value": "Add OMSP source"
+    },
+    {
+      "name": "pref_privacy",
+      "value": "Data and privacy"
+    },
+    {
+      "name": "pref_cache",
+      "value": "Cache"
+    },
+    {
+      "name": "pref_about",
+      "value": "About"
+    },
+    {
+      "name": "data_use",
+      "value": "Search terms go to signed-in services. Source filters apply to the returned results. Credentials stay in an encrypted database on this device and are excluded from playlist sync and backups. Manual exports are plain text. You control cross-device playlist sharing."
+    },
+    {
+      "name": "keep_search",
+      "value": "Keep the last 12 searches"
+    },
+    {
+      "name": "keep_listening",
+      "value": "Record listening history"
+    },
+    {
+      "name": "keep_listening_note",
+      "value": "Turning this off stops new records and removes history from local ranking. Delete existing records in History."
+    },
+    {
+      "name": "search_cache_count",
+      "value": "Cached search results · %d pages"
+    },
+    {
+      "name": "cache_clear",
+      "value": "Clear search cache"
+    },
+    {
+      "name": "partial_size",
+      "value": "Paused and failed segments · %s MiB"
+    },
+    {
+      "name": "partial_note",
+      "value": "Tasks remain and restart from the beginning. Finished tracks, artwork and lyrics are preserved."
+    },
+    {
+      "name": "partial_confirm",
+      "value": "Confirm removal"
+    },
+    {
+      "name": "partial_clear",
+      "value": "Clear segments"
+    },
+    {
+      "name": "about_story",
+      "value": "From the first song to today, thank you for listening with us. May you always find music you love here."
+    },
+    {
+      "name": "about_libraries",
+      "value": "Built with SparkUI and FreePCM. Connect your music services using OMSP."
+    },
+    {
+      "name": "omsp_docs",
+      "value": "OMSP documentation"
+    },
+    {
+      "name": "pref_failed",
+      "value": "Could not finish. Check storage or browser settings."
+    },
+    {
+      "name": "search_history",
+      "value": "Recent searches"
+    },
+    {
+      "name": "history_clear_terms",
+      "value": "Clear all"
+    },
+    {
+      "name": "delete_term",
+      "value": "Delete search term"
+    },
+    {
+      "name": "more_results",
+      "value": "Load more results"
+    },
+    {
+      "name": "stage_title",
+      "value": "Full-screen rhythm"
+    },
+    {
+      "name": "source_participate",
+      "value": "Include in search, recommendations and cloud playlists"
+    },
+    {
+      "name": "source_alias",
+      "value": "Source label"
+    },
+    {
+      "name": "source_hint",
+      "value": "Leave blank for the default name"
+    },
+    {
+      "name": "source_up",
+      "value": "Move source up"
+    },
+    {
+      "name": "source_down",
+      "value": "Move source down"
+    },
+    {
+      "name": "offline_mib",
+      "value": "%s MiB"
+    },
+    {
+      "name": "offline_kib",
+      "value": "%s KiB"
+    },
+    {
+      "name": "lyric_gap",
+      "value": "Lyric spacing"
+    },
+    {
+      "name": "gap_tight",
+      "value": "Compact"
+    },
+    {
+      "name": "gap_wide",
+      "value": "Relaxed"
+    },
+    {
+      "name": "lyric_still",
+      "value": "Reduce lyric motion"
+    },
+    {
+      "name": "lyric_still_hint",
+      "value": "Keep word highlights without smooth scrolling or beat effects."
+    },
+    {
+      "name": "radio_auto",
+      "value": "Keep recommendations playing"
+    },
+    {
+      "name": "radio_detail",
+      "value": "Add up to 20 songs when fewer than 5 remain in a Home recommendation queue."
+    },
+    {
+      "name": "radio_loading",
+      "value": "Finding more songs"
+    },
+    {
+      "name": "radio_empty",
+      "value": "No new songs found. Your queue is unchanged."
+    },
+    {
+      "name": "spring_title",
+      "value": "Lyric scroll spring"
+    },
+    {
+      "name": "spring_smooth",
+      "value": "Smooth"
+    },
+    {
+      "name": "spring_snappy",
+      "value": "Snappy"
+    },
+    {
+      "name": "spring_tune",
+      "value": "Adjust spring settings"
+    },
+    {
+      "name": "spring_mass",
+      "value": "Mass · %s"
+    },
+    {
+      "name": "spring_strength",
+      "value": "Stiffness · %d"
+    },
+    {
+      "name": "spring_damping",
+      "value": "Damping · %d"
+    },
+    {
+      "name": "lyric_land",
+      "value": "Landscape display"
+    },
+    {
+      "name": "lyric_shrink",
+      "value": "Exit full-screen lyrics"
+    },
+    {
+      "name": "lyric_orientation_error",
+      "value": "Could not rotate the window. Try restoring its previous orientation."
+    },
+    {
+      "name": "download_excluded",
+      "value": "Skipped %d duplicates, downloaded, queued or unavailable items."
+    },
+    {
+      "name": "tab_mine",
+      "value": "Library"
+    },
+    {
+      "name": "my_collection",
+      "value": "Local playlists"
+    },
+    {
+      "name": "shelf_title",
+      "value": "My music"
+    },
+    {
+      "name": "home_quick",
+      "value": "Quick access"
+    },
+    {
+      "name": "start_title",
+      "value": "Find your sound"
+    },
+    {
+      "name": "start_caption",
+      "value": "Connect NetEase or OMSP for daily picks."
+    },
+    {
+      "name": "start_connect",
+      "value": "Connect music"
+    },
+    {
+      "name": "my_plays",
+      "value": "Recently played"
+    },
+    {
+      "name": "quick_import",
+      "value": "Import audio and lyrics"
+    },
+    {
+      "name": "quick_stats",
+      "value": "History and stats"
+    },
+    {
+      "name": "quick_lists",
+      "value": "Favorites and playlists"
+    },
+    {
+      "name": "quick_cloud",
+      "value": "Manage cloud playlists"
+    },
+    {
+      "name": "group_music",
+      "value": "Music and playback"
+    },
+    {
+      "name": "group_device",
+      "value": "Devices and services"
+    },
+    {
+      "name": "group_preferences",
+      "value": "Look and feel"
+    },
+    {
+      "name": "group_data",
+      "value": "Data and privacy"
+    },
+    {
+      "name": "group_more",
+      "value": "About and help"
+    },
+    {
+      "name": "settings_playback",
+      "value": "Playback preferences"
+    },
+    {
+      "name": "settings_lyrics",
+      "value": "Lyrics and motion"
+    },
+    {
+      "name": "settings_audio",
+      "value": "Quality and audio effects"
+    },
+    {
+      "name": "settings_theme",
+      "value": "Theme and player"
+    },
+    {
+      "name": "settings_source_detail",
+      "value": "NetEase Music · OMSP"
+    },
+    {
+      "name": "settings_sound_detail",
+      "value": "Streaming, downloads and EQ"
+    },
+    {
+      "name": "settings_backup",
+      "value": "Backup and migration"
+    },
+    {
+      "name": "settings_system",
+      "value": "Windows and continuity"
+    },
+    {
+      "name": "settings_lyric_note",
+      "value": "Size, spacing and scrolling"
+    },
+    {
+      "name": "settings_play_detail",
+      "value": "Recommendations and resume"
+    },
+    {
+      "name": "settings_storage",
+      "value": "Storage and cache"
+    },
+    {
+      "name": "settings_color",
+      "value": "Colors"
+    },
+    {
+      "name": "settings_record",
+      "value": "Player appearance"
+    },
+    {
+      "name": "settings_layout",
+      "value": "Lyric layout"
+    },
+    {
+      "name": "settings_motion",
+      "value": "Scroll effects"
+    },
+    {
+      "name": "all_history",
+      "value": "View all"
+    },
+    {
+      "name": "open_player",
+      "value": "Open player"
+    },
+    {
+      "name": "window_requires_song",
+      "value": "Play a song to enable floating lyrics or picture-in-picture lyrics."
+    },
+    {
+      "name": "burst_enabled",
+      "value": "Favorite particles"
+    },
+    {
+      "name": "burst_help",
+      "value": "Play a burst when a favorite is saved."
+    },
+    {
+      "name": "burst_count",
+      "value": "Particles · %d"
+    },
+    {
+      "name": "burst_demo",
+      "value": "Preview effect"
+    },
+    {
+      "name": "store_code",
+      "value": "System storage error %s"
+    },
+    {
+      "name": "list_total",
+      "value": "%d tracks"
+    },
+    {
+      "name": "stage_bars",
+      "value": "Spectrum"
+    },
+    {
+      "name": "stage_wave",
+      "value": "Wave"
+    },
+    {
+      "name": "stage_ring",
+      "value": "Ring"
+    },
+    {
+      "name": "stage_stars",
+      "value": "Stardust"
+    },
+    {
+      "name": "stage_plain",
+      "value": "Minimal"
+    },
+    {
+      "name": "stage_style",
+      "value": "Visualizer style"
+    },
+    {
+      "name": "stage_strength",
+      "value": "Intensity"
+    },
+    {
+      "name": "night_settings",
+      "value": "Clock style"
+    },
+    {
+      "name": "clock_hide",
+      "value": "Auto-hide controls"
+    },
+    {
+      "name": "clock_lyrics",
+      "value": "Show lyrics"
+    },
+    {
+      "name": "clock_artist",
+      "value": "Show song details"
+    },
+    {
+      "name": "clock_meter",
+      "value": "Mini equalizer"
+    },
+    {
+      "name": "clock_minimal",
+      "value": "Time only"
+    },
+    {
+      "name": "stage_hide_note",
+      "value": "Tap to toggle controls. Hold to customize."
+    },
+    {
+      "name": "player_more",
+      "value": "More actions"
+    },
+    {
+      "name": "stage_custom",
+      "value": "Visualizer and clock"
+    },
+    {
+      "name": "art_neighbors",
+      "value": "Adjacent artwork"
+    },
+    {
+      "name": "art_round",
+      "value": "Cover radius"
+    },
+    {
+      "name": "art_blur",
+      "value": "Background blur"
+    },
+    {
+      "name": "art_alpha",
+      "value": "Backdrop opacity"
+    },
+    {
+      "name": "player_effects",
+      "value": "Sound"
+    },
+    {
+      "name": "stage_motion",
+      "value": "Reduce motion"
+    },
+    {
+      "name": "stage_vibrate",
+      "value": "Haptic feedback"
+    },
+    {
+      "name": "stage_close",
+      "value": "Close"
+    },
+    {
+      "name": "list_sort",
+      "value": "Sort playlist"
+    },
+    {
+      "name": "sort_default",
+      "value": "Original"
+    },
+    {
+      "name": "sort_alpha",
+      "value": "Title"
+    },
+    {
+      "name": "sort_artist",
+      "value": "Artist"
+    },
+    {
+      "name": "list_pick",
+      "value": "Select tracks"
+    },
+    {
+      "name": "list_all",
+      "value": "Select all"
+    },
+    {
+      "name": "list_none",
+      "value": "Deselect all"
+    },
+    {
+      "name": "pick_total",
+      "value": "%d selected"
+    },
+    {
+      "name": "stage_off",
+      "value": "Off"
+    },
+    {
+      "name": "clock_time",
+      "value": "Dim after %d seconds"
+    },
+    {
+      "name": "clock_delay",
+      "value": "Hide after %d seconds"
+    },
+    {
+      "name": "lyric_extra",
+      "value": "Lyrics display"
+    },
+    {
+      "name": "player_action",
+      "value": "Song and playback"
+    },
+    {
+      "name": "song_manage",
+      "value": "Song details and playlists"
+    },
+    {
+      "name": "stage_look",
+      "value": "Appearance settings"
+    },
+    {
+      "name": "queue_locate",
+      "value": "Locate"
+    },
+    {
+      "name": "rack_title",
+      "value": "Foldable tabletop playback"
+    },
+    {
+      "name": "rack_disc",
+      "value": "Vinyl"
+    },
+    {
+      "name": "rack_cover",
+      "value": "Covers"
+    },
+    {
+      "name": "rack_grid",
+      "value": "Grid"
+    },
+    {
+      "name": "rack_off",
+      "value": "Off"
+    },
+    {
+      "name": "rack_hint",
+      "value": "In tabletop mode, the top shows artwork or lyrics. Swipe below to select a track, or tap a tile in the grid."
+    },
+    {
+      "name": "rack_next",
+      "value": "Switch shelf layout"
+    },
+    {
+      "name": "rack_enter",
+      "value": "Enter tabletop mode"
+    },
+    {
+      "name": "rack_exit",
+      "value": "Exit tabletop mode"
+    },
+    {
+      "name": "lyric_sweep",
+      "value": "Smooth karaoke highlighting"
+    },
+    {
+      "name": "heart_added",
+      "value": "Added to liked songs"
+    },
+    {
+      "name": "heart_removed",
+      "value": "Removed from liked songs"
+    },
+    {
+      "name": "heart_busy",
+      "value": "Favorites are syncing. Try again shortly."
+    },
+    {
+      "name": "art_repair",
+      "value": "Restore artwork"
+    },
+    {
+      "name": "art_repaired",
+      "value": "Restored %1$d covers, %2$d missing"
+    },
+    {
+      "name": "play_next",
+      "value": "Play next"
+    },
+    {
+      "name": "next_ready",
+      "value": "Playing next"
+    },
+    {
+      "name": "view_artist",
+      "value": "View artist"
+    },
+    {
+      "name": "view_album",
+      "value": "View album"
+    },
+    {
+      "name": "source_replace",
+      "value": "Change server"
+    },
+    {
+      "name": "source_replace_note",
+      "value": "Sign in to the new server. Your account is replaced only after verification. Your old credentials stay private."
+    },
+    {
+      "name": "player_left",
+      "value": "Keep player on the left in wide layouts"
+    },
+    {
+      "name": "old_songs",
+      "value": "Legacy audio entries · %d"
+    },
+    {
+      "name": "old_requests",
+      "value": "Legacy requests · %d"
+    },
+    {
+      "name": "fade_audio",
+      "value": "Fade in and out on play and pause"
+    },
+    {
+      "name": "mix_audio",
+      "value": "Mix with other apps"
+    },
+    {
+      "name": "mix_hint",
+      "value": "Applies when you start or resume playback."
+    },
+    {
+      "name": "stage_move",
+      "value": "Slide lyrics between lines"
+    },
+    {
+      "name": "stage_dense",
+      "value": "Reduce motion for rapid lines"
+    },
+    {
+      "name": "auto_pip",
+      "value": "Show lyrics in picture-in-picture when returning home during playback"
+    },
+    {
+      "name": "system_lyrics",
+      "value": "System desktop lyrics"
+    },
+    {
+      "name": "system_lyrics_hint",
+      "value": "The system controls visibility and placement, including the status bar on supported devices."
+    },
+    {
+      "name": "desk_title",
+      "value": "Landscape display"
+    },
+    {
+      "name": "desk_art",
+      "value": "Cover and lyrics"
+    },
+    {
+      "name": "desk_player",
+      "value": "Player and lyrics"
+    },
+    {
+      "name": "desk_clock",
+      "value": "Clock and lyrics"
+    },
+    {
+      "name": "desk_plain",
+      "value": "Lyrics only"
+    },
+    {
+      "name": "desk_switch",
+      "value": "Switch landscape layout"
+    },
+    {
+      "name": "float_size",
+      "value": "Floating lyric size"
+    },
+    {
+      "name": "float_detail",
+      "value": "Show a second line"
+    },
+    {
+      "name": "float_simple",
+      "value": "Compact floating lyrics"
+    },
+    {
+      "name": "float_guide",
+      "value": "Drag lyrics to move the window. Tap to show or hide controls."
+    },
+    {
+      "name": "float_opacity",
+      "value": "Floating window opacity"
     }
   ]
 }

@@ -1,10 +1,9 @@
 {
   "name": "entry",
-  "version": "1.0.0",
-  "description": "Please describe the basic information.",
-  "main": "",
-  "author": "",
-  "license": "",
-  "dependencies": {}
+  "version": "3.5.0",
+  "dependencies": {
+    "@ospark/sparkui": "file:../libs/sparkui-compat.har",
+    "ncmapi": "file:../libs/ncmapi-compat.har",
+    "@ospark/free-pcm": "file:../libs/freepcm.har"
+  }
 }
-

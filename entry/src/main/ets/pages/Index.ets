@@ -1,890 +1,467 @@
-import { BreakpointSystem } from '../component/BreakpointSystem'
-import { MenuButton } from '../component/MenuButton'
-import { StyleConstants } from '../constants/StyleConstants'
-import { AnimationConstants } from '../constants/AnimationConstants'
-import { HomePageMenu } from '../model/HomePageMenu'
-import { ComingSoon } from '../view/ComingSoon'
-import { HomePageMenuData } from '../viewmodel/HomePageMenuData'
-import { MenuIcon } from '../component/MenuIcon'
-import { Setting } from '../view/Setting'
-import { PreferencesCache } from '../util/PreferenceCache'
-import { Artist, Playlist, Song, SourceConfig } from '../type/Adapter'
-import { SourceAdapter } from '../adapter'
-import { Segment } from '../component/Segment'
-import { PlayList } from '../view/Playlist'
-import { MiniPlaybackControl } from '../component/MiniPlaybackControl'
-import { MultiSearch } from '../view/MultiSearch'
-import { Download } from '../view/Download'
-import { ScrollController } from '../util/ScrollController'
-import { HeaderAnimation } from '../component/HeaderAnimation'
-import { deviceInfo } from '@kit.BasicServicesKit'
-import { PipManager } from '../util/PipManager'
-import { avPlayerManager } from '../util/AVPlayerManager'
-import { IS_2IN1_UI } from '../For_2in1_UI/FOR2IN1'
-import { Aggregation } from '../view/Aggregation'
-import { LogUtil, ToastUtil, WantUtil } from '@pura/harmony-utils'
-import { BusinessError } from '@kit.BasicServicesKit'
-import { common, wantAgent, WantAgent } from '@kit.AbilityKit'
-import { HeaderComponent } from '../component/HeaderComponent'
-import { HeaderPlaceholder } from '../component/HeaderPlaceholder'
-import { Statistics } from '../view/Statistics'
-import { FooterPlaceholder } from '../component/FooterPlaceholder'
-// import { motion } from '@kit.MultimodalAwarenessKit'
-import { HandingCtrl } from '../component/holdingHandCtrl'
-import { sensor } from '@kit.SensorServiceKit'
-import { notificationManager } from '@kit.NotificationKit'
-import { hilog } from '@kit.PerformanceAnalysisKit'
-import commonEventManager from '@ohos.commonEventManager';
-// import { sensor } from '@kit.SensorServiceKit'
-
-// import { motion } from '@kit.MultimodalAwarenessKit'
-
-// 缓存常用值以避免重复计算
-const COLUMNS_TEMPLATE_LG = '1fr 1fr 1fr 1fr' // 宽屏4列（1×4布局）
-const COLUMNS_TEMPLATE_SM = '1fr 1fr' // 窄屏2列（2×2布局）
-const TAG = 'Index'
-
-// 隐私协议弹窗组件
-@CustomDialog
-struct PrivacyPolicyDialog {
-  controller?: CustomDialogController;
-  onAgree: () => void = () => {};
-  onDisagree: () => void = () => {};
-
-  build() {
-    Column({ space: 20 }) {
-      // 标题
-      Text($r('app.string.privacy_policy_title'))
-        .fontSize(20)
-        .fontWeight(FontWeight.Bold)
-        .fontColor($r('app.color.text_title'))
-        .margin({ top: 10 })
-
-      // 内容
-      Column({ space: 12 }) {
-        Text($r('app.string.privacy_policy_main_text'))
-          .fontSize(16)
-          .fontColor($r('app.color.text_primary'))
-          .textAlign(TextAlign.Start)
-          .width('100%')
-
-        Text($r('app.string.privacy_policy_detail_text'))
-          .fontSize(14)
-          .fontColor($r('app.color.text_secondary'))
-          .textAlign(TextAlign.Start)
-          .width('100%')
-
-        // 查看协议链接
-        Row() {
-          Text($r('app.string.privacy_policy_link_prefix'))
-            .fontSize(14)
-            .fontColor($r('app.color.text_secondary'))
-
-          Text($r('app.string.privacy_policy_link_text'))
-            .fontSize(14)
-            .fontColor($r('app.color.text_click'))
-            .decoration({ type: TextDecorationType.Underline })
-            .onClick(() => {
-              WantUtil.toWebBrowser("https://music.yby.zone/policy.html")
-                .catch((err: BusinessError) => {
-                  LogUtil.error(TAG, "打开隐私协议失败！", err.message);
-                  ToastUtil.showShort("跳转到浏览器失败！");
-                });
-            })
-        }
-        .width('100%')
-        .justifyContent(FlexAlign.Start)
-      }
-      .alignItems(HorizontalAlign.Start)
-      .padding({ left: 4, right: 4 })
-
-      // 按钮区域
-      Row({ space: 12 }) {
-        Button($r('app.string.privacy_policy_disagree'))
-          .fontSize(16)
-          .fontColor($r('app.color.text_secondary'))
-          .backgroundColor($r('app.color.card_background'))
-          .borderRadius(8)
-          .layoutWeight(1)
-          .height(44)
-          .onClick(() => {
-            if (this.controller) {
-              this.controller.close();
-            }
-            this.onDisagree();
-          })
-
-        Button($r('app.string.privacy_policy_agree'))
-          .fontSize(16)
-          .fontColor(Color.White)
-          .backgroundColor($r('app.color.text_click'))
-          .borderRadius(8)
-          .layoutWeight(1)
-          .height(44)
-          .onClick(() => {
-            if (this.controller) {
-              this.controller.close();
-            }
-            this.onAgree();
-          })
-      }
-      .width('100%')
-      .margin({ bottom: 10 })
-    }
-    .padding(20)
-    .borderRadius(12)
-    .backgroundColor($r('app.color.page_background'))
-    .width('90%')
-  }
-}
+import { pageMotion, detailMotion } from '../theme/PageMotion'
+import { Tabletop } from '../system/Tabletop'
+import { StageOptions } from '../music/StageOptions'
+import { LyricOptions } from '../music/LyricOptions'
+import { RhythmStage } from '../music/RhythmStage'
+import { InfoPanel } from './InfoPanel'
+import { BackupPanel } from '../upgrade/BackupPanel'
+import { NightClock } from '../music/NightClock'
+import { MusicPage } from '../music/MusicPage'
+import { SoundPanel } from '../playback/SoundPanel'
+import { SystemPanel } from '../system/SystemPanel'
+import { MusicModel, MusicRuntime } from '../music/MusicModel'
+import { AccountCard } from '../account/AccountCard'
+import { LibraryCheck } from '../upgrade/LibraryCheck'
+import { SettingsMenu, sectionName } from './SettingsMenu'
+import { SParticleBurst, SIcon, SSlider, SAlert, SparkAnim, SparkProvider, SparkUI, SButton, SSwitch, SToggleGroup, SToggleGroupItem } from '@ospark/sparkui'
+import { Appearance, AppearanceStore } from '../theme/Appearance'
 
 @Entry
-@Component
+@ComponentV2
 struct Index {
-  @Provide('NavPathStack') pageStack: NavPathStack = new NavPathStack()
+  @Local music: MusicModel = MusicRuntime.current()
+  @Local stage: boolean = false
+  @Local clock: boolean = false
+  @Local settings: boolean = false
+  @Local section: string = ''
+  @Local tall: boolean = true
+  @Local appearance: Appearance = new Appearance()
+  @Local wide: boolean = false
+  @Local pulse: number = 0
 
-  @Builder
-  PageMap(name: string) {
-    if (name === 'ComingSoon') {
-      ComingSoon()
-    } else if (name === 'Setting') {
-      Setting()
-    } else if (name === 'Playlist') {
-      PlayList()
-    } else if (name === 'MultiSearch') {
-      MultiSearch()
-    } else if (name === 'Index_page') {
-      Index_page()
-    } else if (name === 'Download') {
-      Download()
-    } else if (name === 'Aggregation') {
-      Aggregation()
-    } else if (name === 'Statistics') {
-      Statistics()
+  @Local saveFailed: boolean = false
+  @Local private posture: Tabletop = new Tabletop()
+
+  @Computed
+  get hover(): boolean {
+    return this.posture.active(this.music.style.rack !== 'off', !!this.music.playback.track)
+  }
+
+  @Computed
+  get playerExpanded(): boolean {
+    return this.hover || (this.expanded && !this.wide && this.tall)
+  }
+
+  private togglePlayer(): void {
+    if (this.hover) { this.posture.close(); return }
+    this.expanded = !this.expanded
+  }
+
+  onPageShow(): void { this.posture.refresh() }
+
+  aboutToDisappear(): void { this.posture.detach() }
+
+  @Local expanded: boolean = false
+  private cover: string = ''
+  private css: string = ''
+
+  @Computed
+  get automaticLyrics(): boolean {
+    return this.music.style.autoPip && this.music.playback.phase === 'playing'
+  }
+
+  @Monitor('automaticLyrics')
+  syncPip(): void {
+    this.music.windows.autoPip(this.getUIContext(), this.music.transport, this.automaticLyrics)
+  }
+
+  @Monitor('music.playback')
+  trackChanged(): void {
+    if (!this.music.playback.track) { this.expanded = false; this.stage = false; this.posture.close() }
+    const url = this.music.offline.coverFor(this.music.playback.track)
+    if (url === this.cover) { return }
+    this.cover = url
+    if (this.css) {
+      this.css = ''
+      this.appearance.apply('')
     }
   }
+
+  private receivePalette(url: string, css: string): void {
+    if ((url !== this.music.offline.coverFor(this.music.playback.track) &&
+      url !== this.music.offline.coverFor(this.music.playback.track, 192)) || !this.appearance.matchCover || css === this.css) { return }
+    this.cover = url
+    this.css = css
+    this.appearance.apply(css)
+  }
+
+  private store?: AppearanceStore
 
   aboutToAppear(): void {
-    this.pageStack.replacePath({ name: 'Index_page' })
-    let pressure_change_judge = PreferencesCache.getUserPreference('pressure_change', '0')
-    if(pressure_change_judge === '1'){
+    const context = this.getUIContext().getHostContext()
+    if (context) {
       try {
-        // const TAG: string = '[PublishOperation]';
-        const DOMAIN_NUMBER: number = 0xFF00;
-        let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
-        notificationManager.isNotificationEnabled().then((data: boolean) => {
-          hilog.info(DOMAIN_NUMBER, TAG, "isNotificationEnabled success, data: " + JSON.stringify(data));
-          if(!data){
-            notificationManager.requestEnableNotification(context).then(() => {
-              hilog.info(DOMAIN_NUMBER, TAG, `[ANS] requestEnableNotification success`);
-            }).catch((err: BusinessError) => {
-              if(1600004 == err.code){
-                hilog.error(DOMAIN_NUMBER, TAG, `[ANS] requestEnableNotification refused, code is ${err.code}, message is ${err.message}`);
-              } else {
-                hilog.error(DOMAIN_NUMBER, TAG, `[ANS] requestEnableNotification failed, code is ${err.code}, message is ${err.message}`);
-              }
-            });
-          }
-        }).catch((err: BusinessError) => {
-          hilog.error(DOMAIN_NUMBER, TAG, `isNotificationEnabled fail, code is ${err.code}, message is ${err.message}`);
-        });
-
-        sensor.on(sensor.SensorId.BAROMETER, (data: sensor.BarometerResponse) => {
-          //过去气压获取
-          let prevAtmospheric_pressure : number = AppStorage.get('Atmospheric_pressure') ?? data.pressure
-          //过去差值获取
-          let Atmospheric_pressure_change_prev:number = AppStorage.get('Atmospheric_pressure_change')??0
-          // 计算累积差值
-          let Atmospheric_pressure_change:number = prevAtmospheric_pressure - data.pressure + Atmospheric_pressure_change_prev
-          if (Atmospheric_pressure_change>=50||Atmospheric_pressure_change<=-50){
-            console.info('jizhishi_debug Succeeded in invoking on. Atmospheric_pressure_change: ' + Atmospheric_pressure_change);
-            Atmospheric_pressure_change = 0
-
-            let notificationRequest: notificationManager.NotificationRequest = {
-              id: 114514,
-              notificationSlotType:notificationManager.SlotType.SERVICE_INFORMATION,
-              content: {
-                notificationContentType: notificationManager.ContentType.NOTIFICATION_CONTENT_BASIC_TEXT, // 普通文本类型通知
-                normal: {
-                  title: '气压变化超50百帕',
-                  text: '当前气压:'+data.pressure.toFixed(3)+'百帕',
-                  // additionalText: 'test_additionalText',
-                }
-              }
-            };
-            notificationManager.publish(notificationRequest, (err: BusinessError) => {
-              if (err) {
-                hilog.error(DOMAIN_NUMBER, TAG, `Failed to publish notification. Code is ${err.code}, message is ${err.message}`);
-                return;
-              }
-              hilog.info(DOMAIN_NUMBER, TAG, 'Succeeded in publishing notification.');
-            });
-          }
-
-          AppStorage.setOrCreate('Atmospheric_pressure_change',Atmospheric_pressure_change)
-          AppStorage.setOrCreate('Atmospheric_pressure',data.pressure)
-          console.info('jizhishi_debug Succeeded in invoking on. Atmospheric pressure: ' + data.pressure);
-        }, { interval: 100000000 });
-        // setTimeout(() => {
-        //   sensor.off(sensor.SensorId.BAROMETER);
-        // }, 500);
-      } catch (error) {
-        let e: BusinessError = error as BusinessError;
-        console.error(`jizhishi_debug Failed to invoke on. Code: ${e.code}, message: ${e.message}`);
+        this.store = new AppearanceStore(context)
+        this.appearance = this.store.read()
+      } catch {
+        this.saveFailed = true
       }
-      let publishCallback = (err: BusinessError): void => {
-        if (err) {
-          console.error(`publish failed, code is ${err.code}, message is ${err.message}`);
-        } else {
-          console.info("publish success");
-        }
-      }
-
     }
-    const TAG: string = '[PublishOperation]';
-    const DOMAIN_NUMBER: number = 0xFF00;
-    let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
-    notificationManager.isNotificationEnabled().then((data: boolean) => {
-      hilog.info(DOMAIN_NUMBER, TAG, "isNotificationEnabled success, data: " + JSON.stringify(data));
-      if(!data){
-        notificationManager.requestEnableNotification(context).then(() => {
-          hilog.info(DOMAIN_NUMBER, TAG, `[ANS] requestEnableNotification success`);
-        }).catch(() => {
-          // if(1600004 == err.code){
-          //   hilog.error(DOMAIN_NUMBER, TAG, `[ANS] requestEnableNotification refused, code is ${err.code}, message is ${err.message}`);
-          // } else {
-          //   hilog.error(DOMAIN_NUMBER, TAG, `[ANS] requestEnableNotification failed, code is ${err.code}, message is ${err.message}`);
-          // }
-        });
-      }
+    this.trackChanged()
+    this.syncPip()
+    this.posture.attach(this.music.windows.chrome)
+    this.appearance.apply(this.css)
+    this.music.windows.chrome.refresh()
+    this.updateBars()
+    this.motion()
+  }
+
+  @Computed
+  get reduced(): boolean { return this.music.style.reduceMotion }
+
+  @Monitor('reduced', 'appearance')
+  motion(): void {
+    SparkUI.themes.setMotionEnabled(!this.music.style.reduceMotion)
+  }
+
+  @Monitor('clock', 'stage', 'appearance')
+  updateBars(): void {
+    this.music.windows.chrome.icons(this.clock || this.stage || SparkUI.theme.isDark)
+  }
+
+  private directSection: boolean = false
+
+  private settingsVisible(show: boolean, key: string = ''): void {
+    if (!this.settings && show) { this.directSection = !!key }
+    if (show && this.settings && this.wide) {
+      this.section = key
+      return
+    }
+    SparkAnim.run(this.getUIContext(), SparkUI.theme, 'tabs', 'fast', () => {
+      this.section = key
+      this.settings = show
+    })
+  }
+
+  private closeSection(): void {
+    this.settingsVisible(!this.directSection && !this.wide && !!this.section)
+  }
+
+  onBackPress(): boolean {
+    if (this.music.windows.lyrics.active) { this.music.windows.lyrics.leave(); return true }
+    if (this.stage) { this.stage = false; return true }
+    if (this.clock) { this.clock = false; return true }
+    if (this.settings) { this.closeSection(); return true }
+    if (this.music.shelf.action) { return this.music.back() }
+    if (this.playerExpanded && !this.music.showingLyrics && !this.music.showingQueue) {
+      this.togglePlayer()
+      return true
+    }
+    return this.music.back()
+  }
+
+  private change(value: Appearance): void {
+    this.appearance = value
+    if (!value.matchCover) { this.css = '' }
+    value.apply(this.css)
+    if (!this.store) {
+      this.saveFailed = true
+      return
+    }
+    this.store.save(value).then(() => {
+      if (this.appearance === value) { this.saveFailed = false }
     }).catch(() => {
-      // hilog.error(DOMAIN_NUMBER, TAG, `isNotificationEnabled fail, code is ${err.code}, message is ${err.message}`);
-    });
+      if (this.appearance === value) { this.saveFailed = true }
+    })
   }
-  // aboutToDisappear(): void {
-  //
-  // }
-  onPageHide(): void {
 
-  }
-  build() {
-    Navigation(this.pageStack) {
-      // empty
-    }
-    .onKeyEvent(async (event?: KeyEvent) => {
-      // 通过stopPropagation阻止事件冒泡
-      let names = this.pageStack.getAllPathName();
-      let pageName = names[names.length-1];
-      if (['Index_page','Playing'].includes(pageName)) {
-        if(event){
-          if(event.stopPropagation){
-            event.stopPropagation();
-          }
-          if (event.type === KeyType.Up) {
-            // this.buttonType = 'Down';
-            if(event.keyCode ===2050){
-              const player = await avPlayerManager.getAVPlayerInstance()
-              // player.ge
-              if (            player.state ==='playing'
-              ) {
-                player.pause().catch(() => {
-                  // TODO: Implement error handling.
-                })
-              }else {
-                player.play().catch(() => {
-                  // TODO: Implement error handling.
-                })
-              }
-
-            }
-          }
-          // if (event.type === KeyType.Up) {
-          //   this.buttonType = 'Up';
-          // }
-          // this.buttonText = 'Button: \n' +
-          //   'KeyType:' + this.buttonType + '\n' +
-          //   'KeyCode:' + event.keyCode + '\n' +
-          //   'KeyText:' + event.keyText;
-        }
-
-      }else {
-
+  @Builder
+  stageBackdrop() {
+    Stack() {
+      Column().width('100%').height('100%')
+        .linearGradient({ direction: GradientDirection.Bottom,
+          colors: [[SparkUI.theme.colors.primary, 0], [$r('app.color.canvas'), 0.85]] }).opacity(0.14)
+      if (this.music.offline.coverFor(this.music.playback.track, 256)) {
+        ForEach([this.music.offline.coverFor(this.music.playback.track, 256)], (cover: string) => {
+          Image(cover).width('100%').height('100%').objectFit(ImageFit.Cover)
+            .blur(this.music.style.blur).opacity(this.music.style.opacity / 100).scale({ x: 1.16, y: 1.16 })
+            .transition(SparkAnim.enter(SparkUI.theme, 'player', 'slow', 1, 0))
+        }, (cover: string) => cover)
       }
-    })
-    .navDestination(this.PageMap)
-    .hideNavBar(true)
-    .mode(NavigationMode.Stack)
-  }
-}
-
-@Component
-struct Index_page {
-  @StorageProp('decorHeight') decorHeight: number = 0
-  @State blankHeight: number = 0
-  @State limit: number = 10
-  @State page_judge: string = 'index'
-  @State title: string = '首页'
-  @State scrollOffsetY: number = 0
-  @State startScrollOffsetY: number = 0
-  @State scrollOffsetEndY: number = 0
-  @Consume('NavPathStack') pageStack: NavPathStack
-  @StorageProp('currentBreakpoint') currentBreakpoint: string = 'sm'
-  @StorageLink("user_data_source") adapters: SourceConfig[] = PreferencesCache.getUserDataSource()
-  // 使用StorageLink保持数据同步
-  @StorageLink("index_recommend_playlist") recommendPlaylist: Playlist[] =
-    PreferencesCache.getPlaylistCache('index_recommend_playlist')
-  @StorageLink("index_recommend_songs") recommendSongs: Song[] = PreferencesCache.getSongCache('index_recommend_songs')
-  @StorageLink("index_recommend_artists") recommendArtists: Artist[] =
-    PreferencesCache.getArtistCache('index_recommend_artists')
-  @StorageLink("index_recommend_toplist") topList: Playlist[] =
-    PreferencesCache.getPlaylistCache('index_recommend_toplist')
-  @StorageLink('user_playlist') playlists: Playlist[] = []
-  @State loading: boolean = false
-  // 避让导航栏高度
-  @StorageProp('bottomRect') bottomRect: number = 0
-  @StorageProp('topRect') topRect: number = 0
-  @StorageProp('winHeight') winHeight: number = 0
-  @StorageProp('windowStatus') windowStatus: string = 'FULL_SCREEN'
-  //2in1 UI控制
-  @StorageProp('zhishi_UI') zhishi_UI: string = PreferencesCache.getUserPreference('zhishi_UI', '0')
-  private policyVersion: string = 'privacy_policy_2025'
-  private breakpointSystem = new BreakpointSystem()
-  private menuItems = HomePageMenuData
-  private scroller: Scroller = new Scroller()
-  @State scrollController: ScrollController = new ScrollController({
-    onIndexChange: (index) => {
-      this.onMenuIconClick(index)
-    },
-    componentTag: TAG
-  }).linkController(this.scroller)
-  // 诗人握持定时器及类型判断
-  @StorageProp('hand') hand: number = 0
-  @StorageProp('hand_timer')  hand_timer: number = 0
-  // 隐私协议弹窗控制器
-  private privacyDialogController: CustomDialogController | null = new CustomDialogController({
-    builder: PrivacyPolicyDialog({
-      onAgree: () => {
-        this.onPrivacyAgree();
-      },
-      onDisagree: () => {
-        this.onPrivacyDisagree();
-      }
-    }),
-    autoCancel: false,
-    alignment: DialogAlignment.Center,
-    customStyle: true,
-    onWillDismiss: (dismissDialogAction: DismissDialogAction) => {
-      // 阻止用户通过返回键或点击外部关闭弹窗
-      if (dismissDialogAction.reason === DismissReason.PRESS_BACK ||
-          dismissDialogAction.reason === DismissReason.TOUCH_OUTSIDE) {
-        dismissDialogAction.dismiss();
-      }
-    }
-  })
-
-  // async aboutToAppear() {
-  //   avPlayerManager.setAudioSession()
-  //
-  //   this.zhishi_UI = PreferencesCache.getUserPreference('zhishi_UI', '0')
-  //   if (this.zhishi_UI === '1') {
-  //     this.limit = 20
-  //   }
-  //
-  //   // avPlayerManager.avPlayer?.setVolume(Number(PreferencesCache.getUserPreference('Volume','100'))/100)
-  //   if (PreferencesCache.getUserPreference('Lyic_desktop', '0') === '1') {
-  //     PipManager.getInstance().init(this.getUIContext().getHostContext() as Context); // 创建画中画控制器
-  //     PipManager.getInstance().setAutoStart(true); // 设置应用退后台时自动启动画中画
-  //   }
-  //   // 检查用户是否已同意隐私协议
-  //   if (PreferencesCache.getUserPreference(this.policyVersion, '0') === '0') {
-  //     // 延迟显示弹窗，确保UI已完全加载
-  //     setTimeout(() => {
-  //       if (this.privacyDialogController) {
-  //         this.privacyDialogController.open();
-  //       }
-  //     }, 500);
-  //   }
-  //
-  //   // 注册断点系统
-  //   this.breakpointSystem.register(this.getUIContext())
-  //   HorizontalMode(this.getUIContext().getHostContext() as Context, this.HorizontalMode_ctrl === '1')
-  //   AppStorage.setOrCreate("pageStack", this.pageStack)
-  //   let productSeries: string = deviceInfo.productSeries
-  //   let deviceType: string = deviceInfo.deviceType
-  //   if (deviceType != 'phone' && productSeries != 'VDE') {
-  //     AppStorage.setOrCreate<boolean>('isWideScreen', true)
-  //   } else {
-  //     AppStorage.setOrCreate<boolean>('isWideScreen', false)
-  //
-  //   }
-  //   AppStorage.setOrCreate("devicetype", deviceType)
-  //   PreferencesCache.setUserPreference('devicetype', deviceType)
-  //   if (productSeries == 'VDE') {
-  //     PreferencesCache.setUserPreference('is_Pura_X', '1')
-  //   } else {
-  //     PreferencesCache.setUserPreference('is_Pura_X', '0')
-  //   }
-  // }
-
-  // 处理用户同意隐私协议
-  private onPrivacyAgree() {
-    LogUtil.info(TAG, '用户同意隐私协议');
-    PreferencesCache.setUserPreference(this.policyVersion, '1');
-  }
-
-  // 处理用户不同意隐私协议
-  private onPrivacyDisagree() {
-    LogUtil.info(TAG, '用户不同意隐私协议，退出应用');
-    ToastUtil.showShort($r('app.string.privacy_policy_required_message'));
-    // 退出应用
-    setTimeout(() => {
-      let context = this.getUIContext().getHostContext()as common.UIAbilityContext;
-      context.terminateSelf().catch(() => {
-        console.error('关闭应用失败')
-      });
-    }, 500);
-  }
-
-  async initData() {
-    this.loading = true
-    SourceAdapter.getAllRecommend().then(() => {
-      LogUtil.info(`[${TAG}]`, `首页刷新数据成功`)
-    }).finally(() => {
-      this.loading = false
-    })
-
-  }
-
-
-  @Builder
-  Title() {
-
-    Column() {
-      // PC工具栏适配
-      Row()
-        .height(this.topRect > this.decorHeight ? this.topRect : this.decorHeight)
-        .backgroundColor('transparent')
-        .width('100%')
-
-      Row() {
-        Text($r("app.string.homepage"))
-          .fontColor($r('app.color.text_title'))
-          .fontWeight(StyleConstants.FONT_WEIGHT_SEVEN)
-          .fontSize($r('app.float.title_font_size'))
-        Row({space:4}) {
-          MenuIcon({
-            icon: $r('app.media.ic_search'),
-            active: this.scrollController.currentIndex === 1
-          })
-            .onClick(() => {
-              this.onMenuIconClick(1)
-            })
-            .clickEffect({ level: ClickEffectLevel.LIGHT })
-
-          MenuIcon({
-            icon: $r('app.media.ic_gearshape'),
-            active: this.scrollController.currentIndex === 0
-          })
-            .onClick(() => {
-              this.onMenuIconClick(0)
-            })
-            .clickEffect({ level: ClickEffectLevel.LIGHT })
-        }
-        .height(StyleConstants.FULL_HEIGHT)
-        .alignItems(VerticalAlign.Center)
-      }
-      .width(StyleConstants.FULL_WIDTH)
-      .height(StyleConstants.TITLE_HEIGHT)
-      .justifyContent(FlexAlign.SpaceBetween)
-      .alignItems(VerticalAlign.Center)
-      .padding({
-        left: 16,
-        right: 16
-      })
-    }
-
-  }
-
-  onMenuIconClick(index: number) {
-    if (index === 0) {
-      this.pageStack.pushPath({ name: 'Setting' })
-    } else if (index === 1) {
-      this.pageStack.pushPath({ name: 'MultiSearch' })
-    } else if (index === 2) {
-      this.initData()
-    }
-  }
-
-  // 使用Builder模式优化各个部分的渲染
-  @Builder
-  MenuGrid() {
-    // 使用Grid布局实现响应式：窄屏2×2，宽屏1×4
-    Grid() {
-      ForEach(this.menuItems, (item: HomePageMenu) => {
-        GridItem() {
-          MenuButton({
-            title: item.title,
-            onNavigate: () => {
-              this.pageStack.pushPath({ name: item.path })
-            }
-          })
-        }
-        .padding(4)
-      })
-    }
-    .columnsTemplate(this.currentBreakpoint === 'sm' ? COLUMNS_TEMPLATE_SM : COLUMNS_TEMPLATE_LG)
-    .padding(12)
-    .width(StyleConstants.FULL_WIDTH)
-    .rowsGap(8)
-    .columnsGap(8)
+    }.width('100%').height('100%').clip(true)
+      .expandSafeArea([SafeAreaType.SYSTEM, SafeAreaType.CUTOUT], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM, SafeAreaEdge.START, SafeAreaEdge.END])
+      .hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
   }
 
   @Builder
-  RecommendedSongs() {
-    Segment({
-      lists: this.recommendSongs,
-      type: 'Song',
-      title: $r('app.string.hot_songs'),
-      loading: this.loading,
-    })
-  }
-
-  @Builder
-  RecommendedPlaylists() {
-    Segment({
-      lists: this.recommendPlaylist,
-      type: 'Playlist',
-      title: $r('app.string.recommended_playlists'),
-      loading: this.loading,
-    })
-  }
-
-  @Builder
-  RecommendedArtists() {
-    Segment({
-      lists: this.recommendArtists,
-      type: 'Artist',
-      title: $r('app.string.recommended_artists'),
-      loading: this.loading,
-      radius: "100%",
-    })
-  }
-
-  @Builder
-  TopLists() {
-    Segment({
-      lists: this.topList,
-      type: 'TopPlaylist',
-      title: $r('app.string.chart'),
-      loading: this.loading
-    })
-  }
-
-  @Builder
-  ForYouSection() {
-    Segment({
-      lists: this.playlists.filter(playlist =>
-      playlist.id && playlist.id.toString().startsWith('key_')
-      ),
-      type: 'Capsule',
-      title: $r('app.string.for_you'),
-      loading: this.loading
-    })
-  }
-
-  @Builder
-  EmptyDataSource() {
-    Column() {
-      Row() {
-        Text($r('app.string.add_data_source'))
-          .fontWeight(StyleConstants.FONT_WEIGHT_SEVEN)
-          .fontColor($r('app.color.text_click'))
-          .fontSize(16)
-          .margin({ right: 2 })
-          .onClick(() => {
-            this.pageStack.pushPath({ name: 'Setting' })
-          })
-        Text("开启云上漫游！")
-          .fontWeight(StyleConstants.FONT_WEIGHT_SEVEN)
-          .fontColor($r('app.color.text_hint'))
-          .fontSize(15)
-      }
-      .width(StyleConstants.FULL_WIDTH)
-      .height(StyleConstants.FULL_HEIGHT)
-      .alignItems(VerticalAlign.Center)
-      .justifyContent(FlexAlign.Center)
-    }
-    .width(StyleConstants.FULL_WIDTH)
-    .height(StyleConstants.FULL_HEIGHT)
-    .alignItems(HorizontalAlign.Center)
-    .justifyContent(FlexAlign.SpaceBetween)
-  }
-
-
-  build() {
-    NavDestination() {
-      if (this.zhishi_UI === '1') {
-        IS_2IN1_UI({
-          page_judge: this.page_judge,
-          title: this.title
+  preview() {
+    Column({ space: 16 }) {
+      Text($r('app.string.preview')).fontSize(14).fontColor($r('app.color.muted'))
+      Stack() {
+        Column().width(148).height(148).borderRadius(74).backgroundColor(SparkUI.theme.colors.primary)
+        ForEach([126, 112, 98, 84], (diameter: number) => {
+          Column().width(diameter).height(diameter).borderRadius(diameter / 2)
+            .border({ color: $r('app.color.surface'), width: 1 }).opacity(0.28)
         })
+        Column().width(56).height(56).borderRadius(28).backgroundColor($r('app.color.surface'))
+        Column().width(12).height(12).borderRadius(6).backgroundColor(SparkUI.theme.colors.primary)
+      }.accessibilityLevel('no')
+      Text($r('app.string.product_name')).fontSize(20).fontWeight(FontWeight.Medium)
+        .fontColor($r('app.color.ink'))
+    }.padding(24).width('100%')
+    .backgroundColor($r('app.color.surface')).borderRadius(24)
+  }
+
+  @LocalBuilder
+  heartIcon() {
+    SIcon({ name: 'heart', sizing: 26, color: SparkUI.theme.colors.primary })
+  }
+
+  @Builder
+  controls() {
+    Column({ space: 16 }) {
+      if (this.section !== 'lyrics') {
+      Text($r('app.string.mode')).fontColor($r('app.color.ink')).fontWeight(FontWeight.Medium)
+      SToggleGroup({ spacing: 8, value: [this.appearance.mode], variant: 'outline', wrap: true, deselectable: false,
+        onValueChange: (values: string[]) => this.change(new Appearance(values[0], this.appearance.accent, this.appearance.matchCover, this.appearance.rhythm)) }) {
+        SToggleGroupItem({ value: 'system', text: $r('app.string.system') })
+        SToggleGroupItem({ value: 'light', text: $r('app.string.light') })
+        SToggleGroupItem({ value: 'dark', text: $r('app.string.dark') })
+      }
+      Text($r('app.string.accent')).fontColor($r('app.color.ink')).fontWeight(FontWeight.Medium).margin({ top: 8 })
+      SToggleGroup({ spacing: 8, value: [this.appearance.accent], variant: 'outline', wrap: true, deselectable: false,
+        onValueChange: (values: string[]) => this.change(new Appearance(this.appearance.mode, values[0], this.appearance.matchCover, this.appearance.rhythm)) }) {
+        SToggleGroupItem({ value: 'blue', text: $r('app.string.blue') })
+        SToggleGroupItem({ value: 'violet', text: $r('app.string.violet') })
+        SToggleGroupItem({ value: 'rose', text: $r('app.string.rose') })
+        SToggleGroupItem({ value: 'green', text: $r('app.string.green') })
+        SToggleGroupItem({ value: 'orange', text: $r('app.string.accent_orange') })
+        SToggleGroupItem({ value: 'red', text: $r('app.string.accent_red') })
+        SToggleGroupItem({ value: 'yellow', text: $r('app.string.accent_yellow') })
+        SToggleGroupItem({ value: 'none', text: $r('app.string.accent_none') })
+      }
+      Divider().color(SparkUI.theme.colors.border).margin({ top: 4 })
+      Text($r('app.string.settings_record')).fontSize(18).fontWeight(FontWeight.Bold).fontColor($r('app.color.ink'))
+      SSwitch({ card: true, checked: this.appearance.matchCover, label: $r('app.string.match_cover'),
+        description: $r('app.string.match_detail'), onCheckedChange: (on: boolean) =>
+          this.change(new Appearance(this.appearance.mode, this.appearance.accent, on, this.appearance.rhythm)) })
+      SSwitch({ card: true, checked: this.appearance.rhythm, label: $r('app.string.rhythm'),
+        description: $r('app.string.rhythm_detail'), onCheckedChange: (on: boolean) =>
+          this.change(new Appearance(this.appearance.mode, this.appearance.accent, this.appearance.matchCover, on)) })
+      SSwitch({ checked: this.music.style.particles, card: true, label: $r('app.string.burst_enabled'),
+        description: $r('app.string.burst_help'), onCheckedChange: (value: boolean) => {
+          this.music.style.particles = value
+          this.music.style.save()
+        } })
+      if (this.music.style.particles) {
+        Row({ space: 10 }) {
+          Column({ space: 10 }) {
+            Text($r('app.string.burst_count', this.music.style.particleCount)).fontColor($r('app.color.ink'))
+            SSlider({ min: 16, max: 96, step: 8, value: this.music.style.particleCount,
+              onValueChange: (count: number) => { this.music.style.particleCount = count },
+              onValueCommit: () => { this.music.style.save(); this.pulse++ } })
+            SButton({ text: $r('app.string.burst_demo'), sizing: 'sm', variant: 'secondary' })
+              .onClick(() => { this.pulse++ })
+          }.layoutWeight(1).alignItems(HorizontalAlign.Start)
+          SParticleBurst({ trigger: this.pulse, count: this.music.style.particleCount, duration: 760,
+            spin: 0, color: SparkUI.theme.colors.primary, content: this.heartIcon }).width(112).height(112)
+        }.width('100%')
+      }
+      SSwitch({ checked: this.music.style.record, label: $r('app.string.disc_style'),
+        onCheckedChange: (on: boolean) => { this.music.style.record = on; this.music.style.save() } })
+      SSwitch({ checked: this.music.style.neighbors, label: $r('app.string.art_neighbors'),
+        onCheckedChange: (v: boolean) => { this.music.style.neighbors = v; this.music.style.save() } })
+      SSwitch({ checked: this.music.style.playerLeft, label: $r('app.string.player_left'),
+        onCheckedChange: (v: boolean) => { this.music.style.playerLeft = v; this.music.style.save() } })
+      Text($r('app.string.rack_title')).fontColor($r('app.color.ink'))
+      SToggleGroup({ value: [this.music.style.rack], deselectable: false, wrap: true, spacing: 8, variant: 'outline',
+        onValueChange: (v: string[]) => { this.music.style.rack = v[0]; this.music.style.save() } }) {
+        SToggleGroupItem({ value: 'disc', text: $r('app.string.rack_disc') })
+        SToggleGroupItem({ value: 'cover', text: $r('app.string.rack_cover') })
+        SToggleGroupItem({ value: 'grid', text: $r('app.string.rack_grid') })
+        SToggleGroupItem({ value: 'off', text: $r('app.string.rack_off') })
+      }
+      Text($r('app.string.rack_hint')).fontSize(13).fontColor($r('app.color.muted'))
+      Text($r('app.string.art_round')).fontColor($r('app.color.ink'))
+      SSlider({ value: this.music.style.roundness, min: 0, max: 64, step: 1,
+        onValueChange: (v: number) => { this.music.style.roundness = v }, onValueCommit: () => this.music.style.save() })
+      Text($r('app.string.art_blur')).fontColor($r('app.color.ink'))
+      SSlider({ value: this.music.style.blur, min: 0, max: 120, step: 1,
+        onValueChange: (v: number) => { this.music.style.blur = v }, onValueCommit: () => this.music.style.save() })
+      Text($r('app.string.art_alpha')).fontColor($r('app.color.ink'))
+      SSlider({ value: this.music.style.opacity, min: 0, max: 50, step: 1,
+        onValueChange: (v: number) => { this.music.style.opacity = v }, onValueCommit: () => this.music.style.save() })
+      SSwitch({ checked: this.music.style.haptic, label: $r('app.string.stage_vibrate'),
+        onCheckedChange: (v: boolean) => { this.music.style.haptic = v; this.music.style.save() } })
+      SSwitch({ checked: this.music.style.reduceMotion, label: $r('app.string.stage_motion'),
+        onCheckedChange: (v: boolean) => { this.music.style.reduceMotion = v; this.music.style.save() } })
       } else {
-        Stack({ alignContent: Alignment.Bottom }) {
-          Stack({ alignContent: this.hand === 1 ? Alignment.Start:Alignment.End }){
+        LyricOptions({ music: this.music })
+      }
+      SButton({ text: $r('app.string.reset'), block: true, variant: 'secondary' })
+        .onClick(() => {
+          if (this.section === 'lyrics') { this.music.style.resetLyrics() }
+          else {
+            this.music.style.resetArtwork()
+            this.change(new Appearance())
+          }
+        })
+      if (this.saveFailed || this.music.style.failed) {
+        SAlert({ compact: true, variant: 'warning', description: $r('app.string.save_failed') })
+      }
+    }.alignItems(HorizontalAlign.Start).padding(20).width('100%')
+    .backgroundColor($r('app.color.surface')).borderRadius(24)
+  }
+
+  @Builder
+  detail(key: string) {
+    Scroll() {
+      Column({ space: 16 }) {
+        if (key === 'services') {
+          Column() { AccountCard({ local: true, included: !this.music.personal.hidden.includes('netease'),
+            include: (on: boolean) => this.music.include('netease', on), onAccountChange: () => this.music.changed('netease') }) }.width('100%')
+          Column() { AccountCard({ local: false, alias: this.music.personal.aliases['omsp'] ?? '',
+            saving: this.music.personal.saving, rename: (name: string) => this.music.personal.rename('omsp', name),
+            included: !this.music.personal.hidden.includes('omsp'),
+            include: (on: boolean) => this.music.include('omsp', on), onAccountChange: () => this.music.changed('omsp') }) }.width('100%')
+        ForEach(this.music.personal.slots, (slot: string) => {
+          AccountCard({ slot, alias: this.music.personal.aliases[slot] ?? '', saving: this.music.personal.saving,
+            last: this.music.personal.slots.indexOf(slot) === this.music.personal.slots.length - 1,
+            rename: (name: string) => this.music.personal.rename(slot, name),
+            move: (delta: number) => this.music.moveSource(slot, delta), included: !this.music.personal.hidden.includes(slot),
+            include: (on: boolean) => this.music.include(slot, on), number: this.music.personal.slots.indexOf(slot) + 2,
+            removeSlot: () => this.music.configureSlot(slot),
+            onAccountChange: () => this.music.changed('omsp', slot) })
+        }, (slot: string) => slot)
+        if (this.music.personal.failed) {
+          SAlert({ variant: 'warning', compact: true, description: $r('app.string.pref_failed') })
+        }
+        SButton({ icon: 'plus', text: $r('app.string.add_source'), variant: 'outline',
+          loading: this.music.personal.saving }).onClick(() => this.music.configureSlot())
+        } else if (key === 'play') {
+        SSwitch({ checked: this.music.personal.autoFill, card: true, label: $r('app.string.radio_auto'),
+          description: $r('app.string.radio_detail'), onCheckedChange: (on: boolean) => this.music.setAutoFill(on) })
+        SSwitch({ checked: this.music.style.fadeAudio, card: true, label: $r('app.string.fade_audio'),
+          onCheckedChange: (on: boolean) => { this.music.style.fadeAudio = on; this.music.style.save() } })
+        SSwitch({ checked: this.music.style.mixAudio, card: true, label: $r('app.string.mix_audio'),
+          description: $r('app.string.mix_hint'),
+          onCheckedChange: (on: boolean) => { this.music.style.mixAudio = on; this.music.style.save() } })
+        SSwitch({ checked: this.music.resumeOnFocus, card: true, label: $r('app.string.resume_focus'),
+          description: $r('app.string.resume_focus_detail'),
+          onCheckedChange: (enabled: boolean) => { this.music.setResumeOnFocus(enabled) } })
+        if (this.music.optionFailed) {
+          SAlert({ compact: true, variant: 'warning', description: $r('app.string.save_failed') })
+        }
+        } else if (key === 'sound') {
+          SoundPanel({ sound: this.music.sound })
+        } else if (key === 'theme' || key === 'lyrics') {
+          if (key === 'theme') { this.preview() }
+          this.controls()
+        } else if (key === 'visual' || key === 'night') {
+          Column() { StageOptions({ style: this.music.style, clock: key === 'night' }) }
+            .width('100%').padding(20).borderRadius(22).backgroundColor($r('app.color.surface'))
+        } else if (key === 'backup') {
+        BackupPanel({ music: this.music })
+        LibraryCheck({ music: this.music, restoreMode: async (mode: string) => {
+          if (!this.store) { throw new Error() }
+          const value = await this.store.importMode(mode)
+          if (value) {
+            this.appearance = value
+            value.apply(this.css)
+          }
+        } })
+        } else if (['sleep', 'windows', 'sync'].includes(key)) {
+          SystemPanel({ music: this.music, section: key })
+        } else {
+          InfoPanel({ music: this.music, tab: key })
+        }
+      }.width('100%').padding({ bottom: 28 })
+    }.width('100%').height('100%').align(Alignment.Top).scrollBar(BarState.Off)
+
+  }
+
+  @Builder
+  preferences() {
+    Column({ space: 16 }) {
+      Row({ space: 10 }) {
+        SButton({ icon: 'chevron-left', sizing: 'icon', variant: 'secondary' })
+          .accessibilityText($r('app.string.return_results')).onClick(() => this.closeSection())
+        Text(sectionName(this.wide ? '' : this.section)).fontSize(24).fontWeight(FontWeight.Bold)
+          .fontColor($r('app.color.ink')).layoutWeight(1)
+      }.width('100%')
+      Row({ space: 24 }) {
+          Scroll() {
             Column() {
-              List({ scroller: this.scroller }) {
-                HeaderPlaceholder()
-
-                ListItem() {
-                  HeaderAnimation({ scrollController: this.scrollController, isShowLoadingProgress: true })
-                }
-
-                if (this.adapters.length > 0) {
-                  ListItem() {
-                    this.MenuGrid()
-                  }
-
-                  // 专属于你模块
-                  ListItem() {
-                    this.ForYouSection()
-                  }
-                  .visibility(this.loading || this.playlists.filter(playlist =>
-                  playlist.id && playlist.id.toString().startsWith('key_')
-                  ).length > 0 ? Visibility.Visible : Visibility.None)
-
-                  ListItem() {
-                    this.RecommendedSongs()
-                  }
-                  .visibility(this.loading || this.recommendPlaylist.length > 0 ? Visibility.Visible : Visibility.None)
-
-                  ListItem() {
-                    this.RecommendedPlaylists()
-                  }
-                  .visibility(this.loading || this.recommendSongs.length > 0 ? Visibility.Visible : Visibility.None)
-
-                  ListItem() {
-                    this.RecommendedArtists()
-                  }
-                  .visibility(this.loading || this.recommendArtists.length > 0 ? Visibility.Visible : Visibility.None)
-
-                  ListItem() {
-                    this.TopLists()
-                  }
-                  .visibility(this.loading || this.topList.length > 0 ? Visibility.Visible : Visibility.None)
-
-                  ListItem() {
-                    Row() {
-                      Column() {
-                        Text($r('app.string.no_recommendations'))
-                          .fontWeight(StyleConstants.FONT_WEIGHT_SEVEN)
-                          .fontColor($r('app.color.text_hint'))
-                          .fontSize(16)
-                      }
-                      .width(StyleConstants.FULL_WIDTH)
-                      .height(StyleConstants.FULL_HEIGHT)
-                      .justifyContent(FlexAlign.Center)
-                    }
-                    .height(this.getBlankHeight())
-                  }
-                  .visibility(this.hasRecommendation() ? Visibility.Visible : Visibility.None)
-
-                } else {
-                  ListItem() {
-                    this.EmptyDataSource()
-                  }
-                }
-
-                FooterPlaceholder()
-              }
-              .width(StyleConstants.FULL_WIDTH)
-              .height(StyleConstants.FULL_HEIGHT)
-              .layoutWeight(1)
-              .backToTop(true)
-              .scrollBar(BarState.Off)
-              .edgeEffect(EdgeEffect.Spring)
-              .onWillScroll(this.scrollController.scrollHandlers.onWillScroll)
-              .onScrollStop(this.scrollController.scrollHandlers.onScrollStop)
-              .onDidScroll(() => {
-                this.scrollOffsetY = this.scroller.currentOffset().yOffset
-              })
-              .onTouch((event) => {
-                switch (event.type) {
-                  case TouchType.Down:
-                    this.startScrollOffsetY = this.scroller.currentOffset().yOffset
-                }
-              })
+              SettingsMenu({ active: this.wide ? this.section || 'services' : '',
+                select: (key: string) => this.settingsVisible(true, key) })
+            }.width('100%').padding({ bottom: 28 })
+          }.width(this.wide ? '38%' : '100%').height('100%').align(Alignment.Top).scrollBar(BarState.Off)
+            .visibility(this.wide || !this.section ? Visibility.Visible : Visibility.None)
+        if (this.wide || this.section) {
+          Column({ space: 14 }) {
+            if (this.wide) {
+              Text(sectionName(this.section || 'services')).fontSize(19).fontWeight(FontWeight.Bold)
+                .fontColor($r('app.color.ink')).width('100%')
             }
-            .width(StyleConstants.FULL_WIDTH)
-            .height(StyleConstants.FULL_HEIGHT)
-            .zIndex(0)
-
-            // if (this.hand===1||this.hand===2){
-            //   Column(){
-            //     HandingCtrl({on_Click:()=>{
-            //       //点击操作触发重置消失定时器
-            //       clearInterval(this.hand_timer)
-            //       console.log('jizhishidebug_clear')
-            //       this.hand_timer = setInterval(()=>{
-            //         this.getUIContext().animateTo({
-            //           duration: 200,
-            //           curve: Curve.Friction,
-            //           // delay: 500,
-            //           // iterations: -1, // 设置-1表示动画无限循环
-            //           playMode: PlayMode.Alternate,
-            //           expectedFrameRateRange: {
-            //             min: 10,
-            //             max: 120,
-            //             expected: 60,
-            //           }
-            //         }, () => {
-            //           // this.hand = 0
-            //         })
-            //       },5000)
-            //     }})
-            //
-            //   }.margin(36)
-            // }
-
-          }
-
-          MiniPlaybackControl({
-            scrollOffsetY: this.scrollOffsetY,
-            startScrollOffsetY: this.startScrollOffsetY
-          })
-
-          HeaderComponent({
-            scrollOffsetY: this.scrollOffsetY,
-            startScrollOffsetY: this.startScrollOffsetY,
-            hasHeaderBuilder: false,
-            titleBuilder: () => {
-              this.Title()
-            }
-          })
+            Stack() {
+              ForEach([this.section || 'services'], (key: string) => {
+                Column() { this.detail(key) }.width('100%').height('100%')
+                  .transition(detailMotion(this.wide))
+              }, (key: string) => key)
+            }.layoutWeight(1).width('100%')
+          }.layoutWeight(1).height('100%')
         }
-        .height(StyleConstants.FULL_HEIGHT)
-        .width(StyleConstants.FULL_WIDTH)
-      }
-    }
-    .height(StyleConstants.FULL_HEIGHT)
-    .width(StyleConstants.FULL_WIDTH)
-    // .systemTransition(NavigationSystemTransitionType.SLIDE_RIGHT)
-    .hideToolBar(true)
-    .hideTitleBar(true)
-    .hideBackButton(true)
-    .backgroundColor($r('app.color.page_background'))
-    .onWillAppear(()=>{
-      avPlayerManager.setAudioSession()
-
-      this.zhishi_UI = PreferencesCache.getUserPreference('zhishi_UI', '0')
-      if (this.zhishi_UI === '1') {
-        this.limit = 20
-      }
-
-      // avPlayerManager.avPlayer?.setVolume(Number(PreferencesCache.getUserPreference('Volume','100'))/100)
-      if (PreferencesCache.getUserPreference('Lyic_desktop', '0') === '1') {
-        PipManager.getInstance().init(this.getUIContext().getHostContext() as Context); // 创建画中画控制器
-        PipManager.getInstance().setAutoStart(true); // 设置应用退后台时自动启动画中画
-      }
-      // 检查用户是否已同意隐私协议
-      if (PreferencesCache.getUserPreference(this.policyVersion, '0') === '0') {
-        // 延迟显示弹窗，确保UI已完全加载
-        setTimeout(() => {
-          if (this.privacyDialogController) {
-            this.privacyDialogController.open();
-          }
-        }, 500);
-      }
-
-      // 注册断点系统
-      this.breakpointSystem.register(this.getUIContext())
-      AppStorage.setOrCreate("pageStack", this.pageStack)
-      let productSeries: string = deviceInfo.productSeries
-      let deviceType: string = deviceInfo.deviceType
-      if (deviceType != 'phone' && productSeries != 'VDE') {
-        AppStorage.setOrCreate<boolean>('isWideScreen', true)
-      } else {
-        AppStorage.setOrCreate<boolean>('isWideScreen', false)
-
-      }
-      AppStorage.setOrCreate("devicetype", deviceType)
-      PreferencesCache.setUserPreference('devicetype', deviceType)
-      if (productSeries == 'VDE') {
-        PreferencesCache.setUserPreference('is_Pura_X', '1')
-      } else {
-        PreferencesCache.setUserPreference('is_Pura_X', '0')
-      }
-    })
-    .onWillShow(()=> {
-        console.info(TAG, 'onPageShow')
-        PipManager.getInstance().init(this.getUIContext().getHostContext() as Context); // 创建画中画控制器
-      //气压变化提醒功能。需要设备支持，进入首页后自动开启
-
-
-      try {
-        if (canIUse("SystemCapability.MultimodalAwareness.Motion")) {
-            import('../util/HoldHand').then((nv)=>{
-              nv.startHoldingHand(this.getUIContext())
-            })
-          // motion.on('holdingHandChanged', callback);
-        } else {
-          // Fallback for unsupported SystemCapability
-        }
-        console.info("jizhishi 11 on succeeded");
-      } catch (err) {
-        let error = err as BusinessError;
-        console.error("Failed on and err code is " + error.code);
-      }
-        // PipManager.getInstance().setAutoStart(true); // 设置应用退后台时自动启动画中画
-        // PipManager.getInstance().startPip();
-      })
-    .onWillHide(()=>{
-      console.info(TAG, 'onPageHide')
-
-      clearInterval(this.hand_timer)
-      try {
-        if (canIUse("SystemCapability.MultimodalAwareness.Motion")) {
-          // motion.off('holdingHandChanged');
-          import('../util/HoldHand').then((nv)=>{
-            // nv.stopHoldingHand()
-          })
-        } else {
-
-        }
-        console.info("off succeeded");
-      } catch (err) {
-        let error = err as BusinessError;
-        console.error("Failed off and err code is " + error.code);
-      }
-      // PipManager.getInstance().setAutoStart(false);
-    })
-    .onWillDisappear(()=>{
-      this.breakpointSystem.unregister()
-      PipManager.getInstance().unregisterPipStateChangeListener(); // 解注册画中画生命周期及状态回调
-      // 清理弹窗控制器
-      if (this.privacyDialogController) {
-        this.privacyDialogController = null;
-      }
-    })
-    .onBackPressed(() => {
-      if (this.page_judge !== 'index') {
-        this.page_judge = 'index'
-        this.title = '首页'
-        return true
-      }
-      return false
-    })
+      }.layoutWeight(1).width('100%')
+    }.width('100%').height('100%').constraintSize({ maxWidth: 1100 })
+      .padding({ left: 20, right: 20, top: 12 }).backgroundColor($r('app.color.canvas'))
+      .transition(pageMotion('tabs', 12, 0.995))
   }
 
-  hasRecommendation(): boolean {
-    return !this.loading
-      && this.recommendPlaylist.length === 0
-      && this.recommendSongs.length === 0
-      && this.recommendArtists.length === 0
-      && this.topList.length === 0
-  }
+  build() {
+    Stack() {
+      Column().width('100%').height('100%').backgroundColor(this.clock || this.stage ? $r('app.color.clock_bg') : $r('app.color.canvas'))
+        .animation(SparkAnim.attr(SparkUI.theme, 'player', 'normal'))
+        .expandSafeArea([SafeAreaType.SYSTEM, SafeAreaType.CUTOUT], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM, SafeAreaEdge.START, SafeAreaEdge.END])
+        .hitTestBehavior(HitTestMode.None)
+      // The artwork belongs to the full window. Only the foreground stack below receives insets.
+      if (this.stage && this.music.offline.coverFor(this.music.playback.track, 320)) {
+        Image(this.music.offline.coverFor(this.music.playback.track, 320)).objectFit(ImageFit.Cover)
+          .width('100%').height('100%').blur(72).opacity(0.28).scale({ x: 1.2, y: 1.2 })
+          .expandSafeArea([SafeAreaType.SYSTEM, SafeAreaType.CUTOUT],
+            [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM, SafeAreaEdge.START, SafeAreaEdge.END])
+          .hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
+          .transition(pageMotion('rhythm'))
+      } else if (this.playerExpanded && !this.stage && !this.clock && !this.settings && !this.music.shelf.action) {
+        this.stageBackdrop()
+      }
+      SparkProvider({ paintBackground: false, immersive: true }) {
+        Stack({ alignContent: Alignment.Top }) {
 
-  getBlankHeight(): number {
-    let sub = this.winHeight - this.blankHeight - 50 - (this.bottomRect + this.topRect)
-    return sub > 0 ? sub : 0
+          Stack({ alignContent: Alignment.Top }) {
+          MusicPage({ model: this.music, wide: !this.hover && (this.wide || !this.tall),
+            browse: () => { this.expanded = false; this.posture.close() },
+            expanded: this.playerExpanded, hovering: this.hover,
+            creaseStart: this.posture.start, creaseEnd: this.posture.end,
+            toggleRack: () => {
+              if (this.hover) { this.posture.close() } else { this.posture.open() }
+            },
+            rhythmStage: () => { this.stage = true }, night: () => { this.clock = true },
+            expand: () => SparkAnim.run(this.getUIContext(), SparkUI.theme, 'player', 'normal',
+              () => this.togglePlayer()), sample: !this.stage && !this.clock && !this.settings && this.appearance.matchCover,
+            picked: (url: string, css: string) => this.receivePalette(url, css),
+            rhythm: !this.stage && !this.clock && !this.settings && this.appearance.rhythm && !this.music.style.still,
+            openSettings: (key: string) => this.settingsVisible(true, key),
+            services: () => this.settingsVisible(true, 'services'), settings: () => this.settingsVisible(true) })
+            .visibility(this.settings || this.clock || this.stage ? Visibility.None : Visibility.Visible)
+          if (this.stage) {
+            RhythmStage({ model: this.music, close: () => { this.stage = false } })
+              .transition(pageMotion('rhythm', 0, 0.98))
+          } else if (this.clock) {
+            NightClock({ model: this.music, close: () => { this.clock = false } })
+              .transition(pageMotion('clock', 0, 0.99))
+          } else if (this.settings) {
+            this.preferences()
+          }
+          }.width('100%').height('100%')
+          .onSizeChange((_, size) => {
+          this.posture.refresh()
+          this.wide = Number(size.width) >= 720
+          this.tall = Number(size.height) >= 520 || Number(size.width) < 600
+          })
+        }.width('100%').height('100%')
+          .padding({ top: this.music.windows.chrome.top, bottom: this.music.windows.chrome.bottom,
+            left: this.music.windows.chrome.left, right: this.music.windows.chrome.right })
+      }
+    }.width('100%').height('100%')
   }
 }

@@ -1,3 +1,19 @@
 {
-  "allowToBackupRestore": true
+  "allowToBackupRestore": true,
+  "includes": [
+    "/data/storage/el2/base/files/collections-v1.json",
+    "/data/storage/el2/base/files/listening-v1.json",
+    "/data/storage/el2/base/files/music-v1/",
+    "/data/storage/el2/base/preferences/appearance_v1",
+    "/data/storage/el2/base/preferences/player_style_v1",
+    "/data/storage/el2/base/preferences/playback_options_v1",
+    "/data/storage/el2/base/preferences/sound_v1",
+    "/data/storage/el2/base/haps/entry/files/collections-v1.json",
+    "/data/storage/el2/base/haps/entry/files/listening-v1.json",
+    "/data/storage/el2/base/haps/entry/files/music-v1/",
+    "/data/storage/el2/base/haps/entry/preferences/appearance_v1",
+    "/data/storage/el2/base/haps/entry/preferences/player_style_v1",
+    "/data/storage/el2/base/haps/entry/preferences/playback_options_v1",
+    "/data/storage/el2/base/haps/entry/preferences/sound_v1"
+  ]
 }

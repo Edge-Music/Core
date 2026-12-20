@@ -1,244 +1,92 @@
 {
   "color": [
     {
-      "name": "start_window_background",
-      "value": "#F8F9FA"
+      "name": "groove",
+      "value": "#52556B"
     },
     {
-      "name": "title_head_start",
-      "value": "#00F1F1F1"
+      "name": "canvas",
+      "value": "#F5F6F8"
     },
     {
-      "name": "page_background",
-      "value": "#FFF1F1F1"
-    },
-    {
-      "name": "text_title",
-      "value": "#303030"
-    },
-    {
-      "name": "text_primary",
-      "value": "#424242"
-    },
-    {
-      "name": "text_secondary",
-      "value": "#757575"
-    },
-    {
-      "name": "text_hint",
-      "value": "#BDBDBD"
-    },
-    {
-      "name": "divider",
-      "value": "#FFD2D2D2"
-    },
-    {
-      "name": "homepage_menu_button_divider",
-      "value": "#EEEEEE"
-    },
-    {
-      "name": "icon_normal",
-      "value": "#757575"
-    },
-    {
-      "name": "icon_pressed",
-      "value": "#e5000000"
-    },
-    {
-      "name": "icon_highlight",
-      "value": "#E8EAF6"
-    },
-    {
-      "name": "tag_background",
-      "value": "#EEF2F6"
-    },
-    {
-      "name": "background_gray",
-      "value": "#F5F7FA"
-    },
-    {
-      "name": "dialog_background",
+      "name": "surface",
       "value": "#FFFFFF"
     },
     {
-      "name": "homepage_menu_button_normal",
-      "value": "#CCFFFFFF"
+      "name": "ink",
+      "value": "#181A20"
     },
     {
-      "name": "homepage_menu_button_pressed",
-      "value": "#FF808080"
+      "name": "muted",
+      "value": "#606572"
     },
     {
-      "name": "back_button_normal",
-      "value": "#F0F0F0"
-    },
-    {
-      "name": "setting_item_background",
-      "value": "#FFFFFFFF"
-    },
-    {
-      "name": "setting_button_normal",
-      "value": "#FFFFFFFF"
-    },
-    {
-      "name": "text_click",
-      "value": "#5B9BD5"
-    },
-    {
-      "name": "skeleton_loading",
-      "value": "#F0F0F0"
-    },
-    {
-      "name": "success",
-      "value": "#81C784"
-    },
-    {
-      "name": "error",
-      "value": "#E57373"
-    },
-    {
-      "name": "text_tertiary",
-      "value": "#9E9E9E"
-    },
-    {
-      "name": "card_active_bg",
+      "name": "qr_paper",
       "value": "#FFFFFF"
     },
     {
-      "name": "billing_flash_bg",
-      "value": "#5B9BD520"
+      "name": "qr_ink",
+      "value": "#000000"
     },
     {
-      "name": "card_background",
-      "value": "#FFEAEAEA"
+      "value": "#F2EDE4",
+      "name": "clock_text"
     },
     {
-      "name": "button_background",
-      "value": "#FFFFFF"
+      "value": "#050506",
+      "name": "clock_bg"
     },
     {
-      "name": "card_background_two",
-      "value": "#CCF3F3F3"
+      "value": "#17171D",
+      "name": "vinyl"
     },
     {
-      "name": "border_line",
-      "value": "#80696969"
+      "value": "#36000000",
+      "name": "sleeve_shadow"
     },
     {
-      "name": "item_title_font",
-      "value": "#E6000000"
+      "name": "card_heart",
+      "value": "#C72C52"
     },
     {
-      "name": "title_emphasis_color",
-      "value": "#fecc11"
+      "name": "card_base",
+      "value": "#202232"
     },
     {
-      "name": "Personalized_settings_button_background",
-      "value": "#ffffff"
+      "name": "card_shade",
+      "value": "#AF10111C"
     },
     {
-      "name": "accent_primary",
-      "value": "#FF3B82F6"
+      "name": "card_text",
+      "value": "#FFFAF8"
     },
     {
-      "name": "accent_secondary",
-      "value": "#FF8B5CF6"
+      "name": "card_sub",
+      "value": "#D7FFFAF8"
     },
     {
-      "name": "accent_tertiary",
-      "value": "#FFEC4899"
+      "name": "card_active",
+      "value": "#FF7296"
     },
     {
-      "name": "gradient_start",
-      "value": "#FF6366F1"
+      "name": "card_pill",
+      "value": "#30FFFFFF"
     },
     {
-      "name": "gradient_end",
-      "value": "#FFA855F7"
+      "name": "card_dark",
+      "value": "#171723"
     },
     {
-      "name": "card_elevated",
-      "value": "#FFFFFFFF"
+      "name": "float_bg",
+      "value": "#171721"
     },
     {
-      "name": "card_hover",
-      "value": "#FFF5F5F5"
+      "name": "float_light",
+      "value": "#FAF9FF"
     },
     {
-      "name": "overlay_light",
-      "value": "#1A000000"
-    },
-    {
-      "name": "overlay_medium",
-      "value": "#4D000000"
-    },
-    {
-      "name": "overlay_dark",
-      "value": "#80000000"
-    },
-    {
-      "name": "surface_1",
-      "value": "#FFFAFAFA"
-    },
-    {
-      "name": "surface_2",
-      "value": "#FFF5F5F5"
-    },
-    {
-      "name": "surface_3",
-      "value": "#FFEEEEEE"
-    },
-    {
-      "name": "interactive_normal",
-      "value": "#FFF0F0F0"
-    },
-    {
-      "name": "interactive_hover",
-      "value": "#FFE8E8E8"
-    },
-    {
-      "name": "interactive_pressed",
-      "value": "#FFE0E0E0"
-    },
-    {
-      "name": "shadow_light",
-      "value": "#0D000000"
-    },
-    {
-      "name": "shadow_medium",
-      "value": "#1A000000"
-    },
-    {
-      "name": "shadow_heavy",
-      "value": "#26000000"
-    },
-    {
-      "name": "music_red",
-      "value": "#FFEF4444"
-    },
-    {
-      "name": "music_orange",
-      "value": "#FFF97316"
-    },
-    {
-      "name": "music_yellow",
-      "value": "#FFEAB308"
-    },
-    {
-      "name": "music_green",
-      "value": "#FF10B981"
-    },
-    {
-      "name": "music_blue",
-      "value": "#FF3B82F6"
-    },
-    {
-      "name": "music_purple",
-      "value": "#FF8B5CF6"
-    },
-    {
-      "name": "music_pink",
-      "value": "#FFEC4899"
+      "name": "float_hint",
+      "value": "#C7D9D9E8"
     }
   ]
 }

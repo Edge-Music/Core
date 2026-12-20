@@ -2,9 +2,9 @@
   "forms": [
     {
       "name": "PlayControlCard1x2",
-      "displayName": "$string:widget_display_name_control",
-      "description": "$string:widget_desc_control",
-      "src": "./ets/widget/pages/PlayControlCard1x2.ets",
+      "displayName": "$string:form_music",
+      "description": "$string:form_description",
+      "src": "./ets/widget/NowPlaying.ets",
       "uiSyntax": "arkts",
       "window": {
         "designWidth": 720,
@@ -14,8 +14,6 @@
       "isDynamic": true,
       "isDefault": false,
       "updateEnabled": false,
-      "scheduledUpdateTime": "10:30",
-      "updateDuration": 1,
       "defaultDimension": "1*2",
       "supportDimensions": [
         "1*2"
@@ -23,9 +21,9 @@
     },
     {
       "name": "PlayControlCard2x2",
-      "displayName": "$string:widget_display_name_control",
-      "description": "$string:widget_desc_control",
-      "src": "./ets/widget/pages/PlayControlCard2x2.ets",
+      "displayName": "$string:form_music",
+      "description": "$string:form_description",
+      "src": "./ets/widget/NowPlaying.ets",
       "uiSyntax": "arkts",
       "window": {
         "designWidth": 720,
@@ -35,8 +33,6 @@
       "isDynamic": true,
       "isDefault": false,
       "updateEnabled": false,
-      "scheduledUpdateTime": "10:30",
-      "updateDuration": 1,
       "defaultDimension": "2*2",
       "supportDimensions": [
         "2*2"
@@ -44,9 +40,9 @@
     },
     {
       "name": "PlayControlCard2x4",
-      "displayName": "$string:widget_display_name_control",
-      "description": "$string:widget_desc_control",
-      "src": "./ets/widget/pages/PlayControlCard2x4.ets",
+      "displayName": "$string:form_music",
+      "description": "$string:form_description",
+      "src": "./ets/widget/NowPlaying.ets",
       "uiSyntax": "arkts",
       "window": {
         "designWidth": 720,
@@ -56,37 +52,28 @@
       "isDynamic": true,
       "isDefault": true,
       "updateEnabled": false,
-      "scheduledUpdateTime": "10:30",
-      "updateDuration": 1,
       "defaultDimension": "2*4",
       "supportDimensions": [
         "2*4"
       ]
     },
     {
-      "name": "RecommendedMusic1x2",
-      "displayName": "$string:widget_display_name_recommended",
-      "description": "$string:widget_desc_recommended",
-      "src": "./ets/widget/pages/RecommendedMusic1x2.ets",
+      "name": "PlayControlCardLargeLyrics",
+      "displayName": "$string:form_lyrics",
+      "description": "$string:form_description",
+      "src": "./ets/widget/NowPlaying.ets",
       "uiSyntax": "arkts",
       "window": {
         "designWidth": 720,
         "autoDesignWidth": true
       },
       "colorMode": "auto",
-      "isDynamic": false,
+      "isDynamic": true,
       "isDefault": false,
-      "updateEnabled": true,
-      "scheduledUpdateTime": "10:30",
-      "defaultDimension": "1*2",
+      "updateEnabled": false,
+      "defaultDimension": "2*4",
       "supportDimensions": [
-        "1*2"
-      ],
-      "metadata": [
-        {
-          "name": "formType",
-          "value": "test"
-        }
+        "2*4"
       ]
     }
   ]

@@ -1,101 +1,29 @@
-# 🎉 全新云享社2.0震撼发布！🚀
+# 云享社 3.5
 
-> 📌 **官方网站**: [music.yby.zone](https://music.yby.zone)  
-> 📢 **反馈意见**: [music.yby.zone/feedback.html](https://music.yby.zone/feedback.html)
+云享社是一款为 HarmonyOS 打造的音乐播放器。3.5 全新重构，支持网易云音乐登录、OMSP 数据源和本地音乐库。
 
-## 📱 预览
-### 平板
-|             **主页**             |            **音乐库**             |
-|:------------------------------:|:------------------------------:|
-| <img src="./images/0-01.png"/> | <img src="./images/0-02.png"/> |
-|            **每日推荐**            |            **歌单歌曲**            |
-| <img src="./images/0-03.png"/> | <img src="./images/0-04.png"/> |
-|             **搜索**             |             **设置**             |
-| <img src="./images/0-05.png"/> | <img src="./images/0-06.png"/> |
-|            **播放界面**            |            **播放列表**            |
-| <img src="./images/0-07.png"/> | <img src="./images/0-08.png"/> |
+在手机上查看逐字歌词、切换黑胶唱片和全屏律动，也可以将折叠屏半折放在桌上，在下屏滑动唱片切歌。桌面卡片、系统歌词、悬浮歌词和画中画让你在其他应用中也能跟上播放进度。
 
-### 手机-竖屏
-|            **主页**            |            **音乐库**            |           **状态栏歌词**           |
-|:----------------------------:|:-----------------------------:|:-----------------------------:|
-| <img src="./images/p1.jpg"/> | <img src="./images/p2.jpg"/>  | <img src="./images/p12.jpg"/> |
-|           **歌单歌曲**           |            **搜索**             |           **播放界面**            |
-| <img src="./images/p3.jpg"/> | <img src="./images/p13.jpg"/> | <img src="./images/p4.jpg"/>  |
-|           **歌词界面**           |                               |                               |
-| <img src="./images/p5.jpg"/> |                               |                               |
+## 开发与验证
 
-### 手机-横屏 
-|          **播放界面1**           |           **播放界面2**           |
-|:----------------------------:|:-----------------------------:|
-| <img src="./images/p6.jpg"/> | <img src="./images/p7.jpg"/>  |
+使用 DevEco Studio 打开仓库根目录，安装项目所需的 HarmonyOS SDK 和依赖。项目目标版本为 26.0.0，最低兼容版本为 6.0.2（API 22）。本地 HAR 依赖位于 libs 目录。
 
-### 手机-分屏
-|          **播放分屏1**           |           **歌词分屏1**           |
-|:----------------------------:|:-----------------------------:|
-| <img src="./images/p8.jpg"/> | <img src="./images/p10.jpg"/> |
-|          **播放分屏2**           |           **歌词分屏2**           |
-| <img src="./images/p9.jpg"/> | <img src="./images/p11.jpg"/> |
-## ✨ 简介
-这是一个基于鸿蒙HarmonyOS Next API 15版本**全新重构**开发的网络音乐播放器统一UI容器。2.0版本带来了惊艳的UI设计和革命性的数据源架构，支持连接多个平台和私有数据源。我们致力于提供流畅的原生体验，同时保留并增强您喜爱的所有功能！
+真机运行前，请在 DevEco Studio 中配置自己的签名。请勿提交签名材料或包含本机凭据的构建配置。
 
-> ⚠️ **注意**: 数据源基本格式定义文档正在撰写中。当前信息可能不完整或有变更。我们将尽快完成并更新此文档。
+安装 Node.js 22 或更新版本并确保 tar 命令可用后，在根目录运行测试。
 
-## 🔥 全新特性 (2.0)
-- **🎨 炫酷UI设计**
-    - 采用最新的Navigation导航设计
-    - 符合HarmonyOS设计规范的现代界面
-    - 全新的播放控制界面和动效
-
-- **🌐 多平台数据源支持**
-    - 支持连接多个音乐平台
-    - 支持私有数据源接入
-    - 统一的UI容器，一致的使用体验
-
-- **🔐 灵活的认证方式**
-    - 令牌登录
-    - 扫码登录（需数据源平台支持）
-
-## 🎵 基础功能
-- **💯 核心音乐功能**
-    - 歌曲和歌单搜索
-    - 访问已创建和收藏的歌单
-    - 在线音乐流播放
-
-- **⭐ 额外功能**
-    - 深色模式支持
-    - 平板/手机自适应布局
-
-## 🛠️ 技术细节
-- 平台：HarmonyOS Next
-- API版本：17 (全新重构版本)
-- 架构：模块化数据源设计
-
-## 参与开发
-
-在编译时会提示`PreferencesUtil`组件的`getAllSync`不存在，这是因为`getAllSync`是云享社新增的方法，但并没有上游依赖仓库PR。如果你正在开发云享社2.0版本，并且需要使用`getAllSync`方法，请按照以下方式手动添加：
-```typescript
-/**
-  * 获取所有的缓存数据
-  * @param preferenceName
-  * @returns
-  */
-  static getAllSync(preferenceName: string = PreferencesUtil.defaultPreferenceName): object{
-    let preferences = PreferencesUtil.getPreferencesSync(preferenceName); //获取实例
-    return preferences.getAllSync();
-  }
+```sh
+node --test tests/*.test.mjs
 ```
 
-## 🤝 参与贡献
-我们欢迎社区成员参与项目建设！您可以通过以下方式贡献：
-- 📝 报告问题
-- 💡 提出新功能建议
-- 👨‍💻 贡献代码
-- 📚 改进文档
-- 🔌 添加新的数据源支持
+## 文档
 
-欢迎提交 Issue 和 Pull Request，让我们一起把这个客户端做得更好！
+- [OMSP 开发指南](https://docs-liart-seven.vercel.app/dev/)
+- [3.5 功能对照](docs/3.5-parity.md)
+- [页面与交互](docs/3.5-interactions.md)
+- [重构记录](docs/3.5-rewrite.md)
 
-## 📜 开源协议
+## 开源协议
 GNU通用公共许可证第二版 (GPLv2)
 
 我们选择GPLv2许可证是因为我们坚信软件自由和开源精神。使用此许可证确保任何对本项目的修改和衍生作品也将保持开源，从而促进知识共享和社区协作。我们鼓励大家在此基础上进行创新，共同推动开源社区的发展。

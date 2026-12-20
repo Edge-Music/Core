@@ -10,3 +10,11 @@
 /.clang-tidy
 **/.test
 /.appanalyzer
+
+
+/.cache/
+*.p12
+*.p7b
+*.jks
+*.cer
+*.keystore
